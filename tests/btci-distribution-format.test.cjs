@@ -8,11 +8,18 @@ const context = { Intl, document: { getElementById(id) { return elements[id] ||=
 vm.createContext(context);
 vm.runInContext(script, context);
 vm.runInContext(`renderDistributionTable({ distributions: [
-  {date:'2026-11-01', etf:'BTCI', distribution:1.23456, close:42.12, annualized_distribution_pct:12},
-  {date:'2026-11-01', etf:'BITO', distribution:0.5, close:12, annualized_distribution_pct:12}
+  {date:'2026-11-02', price_date:'2026-10-30', monthly_distribution_pct:1, etf:'BTCI', distribution:1.23456, close:42.12, annualized_distribution_pct:12},
+  {date:'2026-11-02', price_date:'2026-10-30', monthly_distribution_pct:1, etf:'BITO', distribution:0.5, close:12, annualized_distribution_pct:12}
 ] })`, context);
 assert.match(elements.distributionTable.innerHTML, /<td>\$1\.2346<\/td>/);
 assert.match(elements.distributionTable.innerHTML, /<td>\$0\.5000<\/td>/);
 assert.match(elements.distributionTable.innerHTML, /<td>\$42\.12<\/td>/);
 assert.match(elements.distributionTable.innerHTML, /<td>\$12\.00<\/td>/);
-console.log('PASS: distributions have four decimals; ETF closes retain two.');
+assert.match(html, /<th>Ex-dividend date<\/th>/);
+assert.match(html, /<th>Price date<\/th>/);
+assert.match(html, /<th>Monthly distribution yield<\/th>/);
+assert.match(elements.distributionTable.innerHTML, /30 Oct 2026/);
+assert.match(elements.distributionTable.innerHTML, /1\.00%/);
+vm.runInContext('renderDistributionTable({distributions:[]})', context);
+assert.match(elements.distributionTable.innerHTML, /colspan="7"/);
+console.log('PASS: distribution precision, pricing date, monthly yield and empty state.');

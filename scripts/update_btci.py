@@ -195,18 +195,23 @@ def compute_distribution_rows(
     symbol: str,
     limit: int = 24,
 ) -> list[dict[str, Any]]:
-    """Compute the latest ETF distributions as annualized close-price yields."""
+    """Use Yahoo ex-dividend dates and prior-session market closes.
+
+    Raw closes and distributions share the same split-adjusted basis; adjusted
+    total-return closes must never be substituted for missing market prices.
+    """
     dividends = (yahoo_meta.get("events") or {}).get("dividends") or {}
     if not dividends:
         return []
 
     close_lookup = {}
     for _, row in etf_df.iterrows():
-        close = row.get(f"{prefix}_raw_close", row.get(f"{prefix}_close"))
+        close = row.get(f"{prefix}_raw_close")
         if close is not None and not pd.isna(close):
             close_lookup[row["date"]] = float(close)
 
-    latest_date = max(close_lookup.keys()) if close_lookup else None
+    trading_dates = sorted(set(etf_df["date"]))
+    latest_date = max(trading_dates) if trading_dates else None
     rows = []
     for event in dividends.values():
         amount = event.get("amount")
@@ -216,7 +221,11 @@ def compute_distribution_rows(
         distribution_date = datetime.fromtimestamp(int(ts), tz=timezone.utc).date()
         if latest_date and distribution_date > latest_date:
             continue
-        close = close_lookup.get(distribution_date)
+        prior_dates = [day for day in trading_dates if day < distribution_date]
+        if not prior_dates:
+            continue
+        price_date = prior_dates[-1]
+        close = close_lookup.get(price_date)
         if close is None or close <= 0:
             continue
         annualized_distribution_pct = (float(amount) * 12.0 / close) * 100.0
@@ -224,6 +233,8 @@ def compute_distribution_rows(
             {
                 "etf": symbol,
                 "date": distribution_date.isoformat(),
+                "price_date": price_date.isoformat(),
+                "monthly_distribution_pct": _round(float(amount) / close * 100.0, 2),
                 "distribution": _round(amount, 4),
                 "close": _round(close, 4),
                 "annualized_distribution_pct": _round(annualized_distribution_pct, 2),

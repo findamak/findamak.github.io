@@ -374,17 +374,19 @@
         <table>
           <thead>
             <tr>
-              <th>Distribution date</th>
+              <th>Ex-dividend date</th>
               <th>ETF</th>
               <th>Distribution</th>
-              <th>ETF close</th>
+              <th>Price date</th>
+              <th>Prior trading close</th>
+              <th>Monthly distribution yield</th>
               <th>Annualized distribution yield</th>
             </tr>
           </thead>
           <tbody id="distributionTable"></tbody>
         </table>
       </div>
-      <p class="note">Annualized distribution yield is calculated as monthly distribution divided by the ETF closing price on each distribution date, multiplied by 12. Historical BITO distributions and their closing prices are shown on a consistent split-adjusted share basis. It is not a total-return figure.</p>
+      <p class="note">Monthly distribution yield = distribution per share / market closing price on the trading day before the ex-dividend date x 100. The price date is shown separately; it is not necessarily the declaration date. Annualized distribution yield = the unrounded monthly yield x 12, without compounding. Prices are not dividend-adjusted; historical prices and distributions use a consistent split-adjusted share basis. Ex-dividend dates come from Yahoo Finance. Rows without a usable prior trading close are omitted. Distributions may include return of capital. These yields are not total returns, forecasts, or guaranteed future payouts, and may differ from issuer rates based on NAV or another pricing date.</p>
     </section>
 
     <section class="card section-card">
@@ -567,16 +569,18 @@
       const distributionTable = document.getElementById('distributionTable');
       if (!rows.length) {
         distributionCount.textContent = 'No BTCI or BITO distribution data is available yet.';
-        distributionTable.innerHTML = '<tr><td colspan="5">No distribution rows available.</td></tr>';
+        distributionTable.innerHTML = '<tr><td colspan="7">No distribution rows available.</td></tr>';
         return;
       }
-      distributionCount.textContent = `Latest ${rows.length} available monthly distributions across BTCI and BITO, up to 24 per ETF, annualized from the closing price on each distribution date.`;
+      distributionCount.textContent = `Latest ${rows.length} available monthly distributions across BTCI and BITO, up to 24 per ETF, using the market close from the trading day before each ex-dividend date.`;
       distributionTable.innerHTML = rows.map(row => `
         <tr>
           <td>${formatDate(row.date)}</td>
           <td>${row.etf}</td>
           <td>${distributionUsd.format(row.distribution)}</td>
+          <td>${formatDate(row.price_date)}</td>
           <td>${usd.format(row.close)}</td>
+          <td class="${row.monthly_distribution_pct >= 0 ? 'positive' : 'negative'}">${formatPct(row.monthly_distribution_pct)}</td>
           <td class="${row.annualized_distribution_pct >= 0 ? 'positive' : 'negative'}">${formatPct(row.annualized_distribution_pct)}</td>
         </tr>
       `).join('');
