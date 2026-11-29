@@ -142,6 +142,8 @@ def download_yahoo_history(symbol: str, prefix: str) -> tuple[pd.DataFrame, dict
     df = pd.DataFrame(rows).dropna(subset=[f"{prefix}_close"]).drop_duplicates(subset=["date"]).sort_values("date")
     meta = dict(result.get("meta", {}))
     meta["events"] = result.get("events", {})
+    # Retain sessions even when missing prices exclude them from the dataframe.
+    meta["trading_dates"] = [datetime.fromtimestamp(int(ts), tz=timezone.utc).date() for ts in timestamps]
     return df, meta
 
 
@@ -210,7 +212,9 @@ def compute_distribution_rows(
         if close is not None and not pd.isna(close):
             close_lookup[row["date"]] = float(close)
 
-    trading_dates = sorted(set(etf_df["date"]))
+    # Synthetic/legacy frames lack session metadata; downloaded data must not
+    # silently replace a missing prior-session price with an older close.
+    trading_dates = sorted(set(yahoo_meta.get("trading_dates", etf_df["date"])))
     latest_date = max(trading_dates) if trading_dates else None
     rows = []
     for event in dividends.values():
