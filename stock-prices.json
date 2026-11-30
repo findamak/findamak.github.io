@@ -24,43 +24,43 @@
     {
       "symbol": "IBTC.XA",
       "name": "Monochrome Bitcoin ETF",
-      "price": 8.99,
+      "price": 9.0,
       "change": 0,
       "type": "stock"
     },
     {
       "symbol": "VBTC.AX",
       "name": "Vaneck Bitcoin ETF",
-      "price": 18.17,
-      "change": -2.31,
+      "price": 18.21,
+      "change": -2.1,
       "type": "stock"
     },
     {
       "symbol": "VAS.AX",
       "name": "Vanguard Australian Shares Index ETF",
-      "price": 110.4,
-      "change": 0.82,
+      "price": 110.49,
+      "change": 0.9,
       "type": "stock"
     },
     {
       "symbol": "VEU.AX",
       "name": "Vanguard FTSE All-world ex-US ETF",
-      "price": 117.69,
-      "change": 1.23,
+      "price": 117.72,
+      "change": 1.26,
       "type": "stock"
     },
     {
       "symbol": "IVV.AX",
       "name": "iShares S&P 500 ETF",
-      "price": 73.47,
-      "change": 0.57,
+      "price": 73.45,
+      "change": 0.55,
       "type": "stock"
     },
     {
       "symbol": "NDQ.AX",
       "name": "BetaShares NASDAQ 100 ETF",
-      "price": 58.91,
-      "change": 1.06,
+      "price": 58.94,
+      "change": 1.12,
       "type": "stock"
     },
     {
@@ -108,15 +108,15 @@
     {
       "symbol": "GOLD",
       "name": "Gold/oz",
-      "price": 3707.5,
-      "change": 1.87,
+      "price": 3714.8,
+      "change": 2.07,
       "type": "commodity"
     },
     {
       "symbol": "SILVER",
       "name": "Silver/oz",
-      "price": 44.475,
-      "change": 3.03,
+      "price": 44.595,
+      "change": 3.31,
       "type": "commodity"
     },
     {
@@ -129,17 +129,17 @@
     {
       "symbol": "CL",
       "name": "WTI Crude",
-      "price": 83.34,
-      "change": 0.31,
+      "price": 83.29,
+      "change": 0.25,
       "type": "commodity"
     },
     {
       "symbol": "USDAUD",
       "name": "USD/AUD",
-      "price": 1.5061,
-      "change": -0.06,
+      "price": 1.5063,
+      "change": -0.04,
       "type": "forex"
     }
   ],
-  "lastUpdated": "2026-11-30T11:25:12.990600"
+  "lastUpdated": "2026-11-30T11:30:13.238465"
 }
