@@ -24,43 +24,43 @@
     {
       "symbol": "IBTC.XA",
       "name": "Monochrome Bitcoin ETF",
-      "price": 9.03,
+      "price": 9.0,
       "change": 0,
       "type": "stock"
     },
     {
       "symbol": "VBTC.AX",
       "name": "Vaneck Bitcoin ETF",
-      "price": 18.35,
-      "change": -1.34,
+      "price": 18.34,
+      "change": -1.4,
       "type": "stock"
     },
     {
       "symbol": "VAS.AX",
       "name": "Vanguard Australian Shares Index ETF",
-      "price": 110.57,
-      "change": 0.98,
+      "price": 110.56,
+      "change": 0.97,
       "type": "stock"
     },
     {
       "symbol": "VEU.AX",
       "name": "Vanguard FTSE All-world ex-US ETF",
-      "price": 117.98,
-      "change": 1.48,
+      "price": 118.15,
+      "change": 1.63,
       "type": "stock"
     },
     {
       "symbol": "IVV.AX",
       "name": "iShares S&P 500 ETF",
-      "price": 73.54,
-      "change": 0.67,
+      "price": 73.57,
+      "change": 0.71,
       "type": "stock"
     },
     {
       "symbol": "NDQ.AX",
       "name": "BetaShares NASDAQ 100 ETF",
-      "price": 58.99,
-      "change": 1.2,
+      "price": 59.03,
+      "change": 1.27,
       "type": "stock"
     },
     {
@@ -108,15 +108,15 @@
     {
       "symbol": "GOLD",
       "name": "Gold/oz",
-      "price": 3700.5,
-      "change": 1.67,
+      "price": 3697.1001,
+      "change": 1.58,
       "type": "commodity"
     },
     {
       "symbol": "SILVER",
       "name": "Silver/oz",
-      "price": 44.585,
-      "change": 3.28,
+      "price": 44.57,
+      "change": 3.25,
       "type": "commodity"
     },
     {
@@ -129,17 +129,17 @@
     {
       "symbol": "CL",
       "name": "WTI Crude",
-      "price": 83.83,
-      "change": 0.9,
+      "price": 83.93,
+      "change": 1.02,
       "type": "commodity"
     },
     {
       "symbol": "USDAUD",
       "name": "USD/AUD",
-      "price": 1.5052,
-      "change": -0.12,
+      "price": 1.5049,
+      "change": -0.14,
       "type": "forex"
     }
   ],
-  "lastUpdated": "2026-11-30T14:35:13.404231"
+  "lastUpdated": "2026-11-30T14:40:13.842000"
 }
