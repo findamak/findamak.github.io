@@ -1,7 +1,7 @@
 # Fresh kids learning exercises
 
-The existing OS cron entry still runs `scripts/update_kids_exercises_and_push.sh`
-**Tuesday and Thursday at 01:00 Australia/Sydney**. No scheduler changes are needed.
+The OS cron entry runs `scripts/update_kids_exercises_and_push.sh`
+**daily at 01:00 Australia/Sydney** (`0 1 * * *`).
 There is no date-parity selection, fixed question bank, or preset fallback.
 
 ## Generation and validation
