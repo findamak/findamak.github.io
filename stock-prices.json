@@ -45,22 +45,22 @@
     {
       "symbol": "VEU.AX",
       "name": "Vanguard FTSE All-world ex-US ETF",
-      "price": 118.45,
-      "change": 1.88,
+      "price": 118.43,
+      "change": 1.87,
       "type": "stock"
     },
     {
       "symbol": "IVV.AX",
       "name": "iShares S&P 500 ETF",
-      "price": 73.64,
-      "change": 0.81,
+      "price": 73.61,
+      "change": 0.77,
       "type": "stock"
     },
     {
       "symbol": "NDQ.AX",
       "name": "BetaShares NASDAQ 100 ETF",
-      "price": 59.03,
-      "change": 1.27,
+      "price": 59.06,
+      "change": 1.32,
       "type": "stock"
     },
     {
@@ -108,29 +108,29 @@
     {
       "symbol": "GOLD",
       "name": "Gold/oz",
-      "price": 3702.6001,
-      "change": 1.73,
+      "price": 3700.9,
+      "change": 0,
       "type": "commodity"
     },
     {
       "symbol": "SILVER",
       "name": "Silver/oz",
-      "price": 44.645,
-      "change": 3.42,
+      "price": 44.605,
+      "change": 0,
       "type": "commodity"
     },
     {
       "symbol": "BZ",
       "name": "Brent Crude",
-      "price": 91.83,
-      "change": -3.78,
+      "price": 91.82,
+      "change": 0,
       "type": "commodity"
     },
     {
       "symbol": "CL",
       "name": "WTI Crude",
-      "price": 84.09,
-      "change": 1.22,
+      "price": 84.08,
+      "change": 0,
       "type": "commodity"
     },
     {
@@ -141,5 +141,5 @@
       "type": "forex"
     }
   ],
-  "lastUpdated": "2026-11-30T15:55:13.228105"
+  "lastUpdated": "2026-11-30T16:00:12.427283"
 }
