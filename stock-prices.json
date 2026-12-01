@@ -10,7 +10,7 @@
     {
       "symbol": "LLY",
       "name": "Eli Lilly",
-      "price": 1394.32,
+      "price": 1394.3199,
       "change": 0.14,
       "type": "stock"
     },
@@ -24,43 +24,43 @@
     {
       "symbol": "IBTC.XA",
       "name": "Monochrome Bitcoin ETF",
-      "price": 8.93,
+      "price": 8.94,
       "change": 0,
       "type": "stock"
     },
     {
       "symbol": "VBTC.AX",
       "name": "Vaneck Bitcoin ETF",
-      "price": 18.08,
-      "change": -1.09,
+      "price": 18.07,
+      "change": -1.15,
       "type": "stock"
     },
     {
       "symbol": "VAS.AX",
       "name": "Vanguard Australian Shares Index ETF",
-      "price": 111.19,
-      "change": 0.59,
+      "price": 111.25,
+      "change": 0.64,
       "type": "stock"
     },
     {
       "symbol": "VEU.AX",
       "name": "Vanguard FTSE All-world ex-US ETF",
-      "price": 118.92,
-      "change": 0.35,
+      "price": 118.99,
+      "change": 0.41,
       "type": "stock"
     },
     {
       "symbol": "IVV.AX",
       "name": "iShares S&P 500 ETF",
-      "price": 74.04,
-      "change": 0.43,
+      "price": 73.99,
+      "change": 0.37,
       "type": "stock"
     },
     {
       "symbol": "NDQ.AX",
       "name": "BetaShares NASDAQ 100 ETF",
-      "price": 59.51,
-      "change": 0.46,
+      "price": 59.48,
+      "change": 0.41,
       "type": "stock"
     },
     {
@@ -108,28 +108,28 @@
     {
       "symbol": "GOLD",
       "name": "Gold/oz",
-      "price": 3646.5,
+      "price": 3643.7,
       "change": 0,
       "type": "commodity"
     },
     {
       "symbol": "SILVER",
       "name": "Silver/oz",
-      "price": 43.53,
+      "price": 43.5,
       "change": 0,
       "type": "commodity"
     },
     {
       "symbol": "BZ",
       "name": "Brent Crude",
-      "price": 88.12,
+      "price": 88.16,
       "change": 0,
       "type": "commodity"
     },
     {
       "symbol": "CL",
       "name": "WTI Crude",
-      "price": 82.6,
+      "price": 82.63,
       "change": 0,
       "type": "commodity"
     },
@@ -141,5 +141,5 @@
       "type": "forex"
     }
   ],
-  "lastUpdated": "2026-12-01T12:20:12.860533"
+  "lastUpdated": "2026-12-01T12:25:13.104376"
 }
