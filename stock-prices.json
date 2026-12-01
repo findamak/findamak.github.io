@@ -52,15 +52,15 @@
     {
       "symbol": "IVV.AX",
       "name": "iShares S&P 500 ETF",
-      "price": 73.82,
-      "change": 0.14,
+      "price": 73.76,
+      "change": 0.05,
       "type": "stock"
     },
     {
       "symbol": "NDQ.AX",
       "name": "BetaShares NASDAQ 100 ETF",
-      "price": 59.46,
-      "change": 0.37,
+      "price": 59.39,
+      "change": 0.25,
       "type": "stock"
     },
     {
@@ -108,14 +108,14 @@
     {
       "symbol": "GOLD",
       "name": "Gold/oz",
-      "price": 3657.6001,
+      "price": 3665.8,
       "change": 0,
       "type": "commodity"
     },
     {
       "symbol": "SILVER",
       "name": "Silver/oz",
-      "price": 43.67,
+      "price": 42.918,
       "change": 0,
       "type": "commodity"
     },
@@ -129,17 +129,17 @@
     {
       "symbol": "CL",
       "name": "WTI Crude",
-      "price": 83.75,
+      "price": 82.4,
       "change": 0,
       "type": "commodity"
     },
     {
       "symbol": "USDAUD",
       "name": "USD/AUD",
-      "price": 1.5066,
-      "change": 0.15,
+      "price": 1.5068,
+      "change": 0.17,
       "type": "forex"
     }
   ],
-  "lastUpdated": "2026-12-01T15:05:12.772755"
+  "lastUpdated": "2026-12-01T15:10:13.215760"
 }
