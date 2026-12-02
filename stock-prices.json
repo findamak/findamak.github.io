@@ -10,7 +10,7 @@
     {
       "symbol": "LLY",
       "name": "Eli Lilly",
-      "price": 1376.9399,
+      "price": 1376.94,
       "change": -1.25,
       "type": "stock"
     },
@@ -38,29 +38,29 @@
     {
       "symbol": "VAS.AX",
       "name": "Vanguard Australian Shares Index ETF",
-      "price": 111.92,
-      "change": 0.41,
+      "price": 111.85,
+      "change": 0.35,
       "type": "stock"
     },
     {
       "symbol": "VEU.AX",
       "name": "Vanguard FTSE All-world ex-US ETF",
-      "price": 119.56,
-      "change": 0.37,
+      "price": 119.54,
+      "change": 0.35,
       "type": "stock"
     },
     {
       "symbol": "IVV.AX",
       "name": "iShares S&P 500 ETF",
-      "price": 74.51,
-      "change": 1.07,
+      "price": 74.45,
+      "change": 0.99,
       "type": "stock"
     },
     {
       "symbol": "NDQ.AX",
       "name": "BetaShares NASDAQ 100 ETF",
-      "price": 60.41,
-      "change": 1.8,
+      "price": 60.35,
+      "change": 1.7,
       "type": "stock"
     },
     {
@@ -108,15 +108,15 @@
     {
       "symbol": "GOLD",
       "name": "Gold/oz",
-      "price": 3610.2,
-      "change": -1.52,
+      "price": 3608.1001,
+      "change": -1.57,
       "type": "commodity"
     },
     {
       "symbol": "SILVER",
       "name": "Silver/oz",
-      "price": 43.05,
-      "change": 0.31,
+      "price": 42.985,
+      "change": 0.16,
       "type": "commodity"
     },
     {
@@ -129,17 +129,17 @@
     {
       "symbol": "CL",
       "name": "WTI Crude",
-      "price": 86.18,
-      "change": 4.59,
+      "price": 86.2,
+      "change": 4.61,
       "type": "commodity"
     },
     {
       "symbol": "USDAUD",
       "name": "USD/AUD",
-      "price": 1.5113,
-      "change": -0.05,
+      "price": 1.5101,
+      "change": -0.13,
       "type": "forex"
     }
   ],
-  "lastUpdated": "2026-12-02T11:55:13.493783"
+  "lastUpdated": "2026-12-02T12:00:12.901120"
 }
