@@ -3,22 +3,22 @@
     {
       "symbol": "IREN",
       "name": "Iris Energy",
-      "price": 16.095,
-      "change": 2.0,
+      "price": 16.03,
+      "change": 1.58,
       "type": "stock"
     },
     {
       "symbol": "LLY",
       "name": "Eli Lilly",
-      "price": 1419.11,
-      "change": 3.06,
+      "price": 1414.62,
+      "change": 2.74,
       "type": "stock"
     },
     {
       "symbol": "BTCI",
       "name": "Neos Bitcoin High Income ETF",
-      "price": 23.255,
-      "change": -1.25,
+      "price": 23.275,
+      "change": -1.17,
       "type": "stock"
     },
     {
@@ -66,71 +66,71 @@
     {
       "symbol": "GPIX",
       "name": "Goldman Sachs Income ETF",
-      "price": 53.255,
-      "change": -0.05,
+      "price": 53.2499,
+      "change": -0.06,
       "type": "stock"
     },
     {
       "symbol": "QQQI",
       "name": "Neos Nasdaq 100 Income ETF",
-      "price": 49.645,
-      "change": -0.55,
+      "price": 49.675,
+      "change": -0.49,
       "type": "stock"
     },
     {
       "symbol": "MRVL",
       "name": "Marvell Technology",
-      "price": 149.97,
-      "change": -2.41,
+      "price": 150.08,
+      "change": -2.34,
       "type": "stock"
     },
     {
       "symbol": "GLW",
       "name": "Corning Inc",
-      "price": 115.91,
-      "change": -1.91,
+      "price": 116.25,
+      "change": -1.62,
       "type": "stock"
     },
     {
       "symbol": "SPX",
       "name": "S&P 500",
-      "price": 7399.8901,
+      "price": 7400.0498,
       "change": -0.06,
       "type": "index"
     },
     {
       "symbol": "NDX",
       "name": "NASDAQ 100",
-      "price": 27315.3398,
-      "change": -0.76,
+      "price": 27338.0938,
+      "change": -0.67,
       "type": "index"
     },
     {
       "symbol": "GOLD",
       "name": "Gold/oz",
-      "price": 3671.0,
-      "change": 1.19,
+      "price": 3669.8999,
+      "change": 1.16,
       "type": "commodity"
     },
     {
       "symbol": "SILVER",
       "name": "Silver/oz",
-      "price": 44.375,
-      "change": 3.68,
+      "price": 44.365,
+      "change": 3.66,
       "type": "commodity"
     },
     {
       "symbol": "BZ",
       "name": "Brent Crude",
-      "price": 92.28,
-      "change": -2.65,
+      "price": 92.36,
+      "change": -2.56,
       "type": "commodity"
     },
     {
       "symbol": "CL",
       "name": "WTI Crude",
-      "price": 86.42,
-      "change": 0.01,
+      "price": 86.54,
+      "change": 0.15,
       "type": "commodity"
     },
     {
@@ -141,5 +141,5 @@
       "type": "forex"
     }
   ],
-  "lastUpdated": "2026-12-03T03:40:12.958623"
+  "lastUpdated": "2026-12-03T03:45:12.900280"
 }
