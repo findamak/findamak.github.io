@@ -24,8 +24,8 @@
     {
       "symbol": "IBTC.XA",
       "name": "Monochrome Bitcoin ETF",
-      "price": 8.0,
-      "change": -8.78,
+      "price": 8.02,
+      "change": -8.55,
       "type": "stock"
     },
     {
@@ -108,15 +108,15 @@
     {
       "symbol": "GOLD",
       "name": "Gold/oz",
-      "price": 3758.8,
-      "change": 2.16,
+      "price": 3760.2,
+      "change": 2.19,
       "type": "commodity"
     },
     {
       "symbol": "SILVER",
       "name": "Silver/oz",
-      "price": 46.115,
-      "change": 4.25,
+      "price": 46.23,
+      "change": 4.51,
       "type": "commodity"
     },
     {
@@ -129,8 +129,8 @@
     {
       "symbol": "CL",
       "name": "WTI Crude",
-      "price": 84.36,
-      "change": -3.02,
+      "price": 84.43,
+      "change": -2.94,
       "type": "commodity"
     },
     {
@@ -141,5 +141,5 @@
       "type": "forex"
     }
   ],
-  "lastUpdated": "2026-12-04T10:05:13.790600"
+  "lastUpdated": "2026-12-04T10:10:13.625359"
 }
