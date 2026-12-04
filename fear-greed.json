@@ -1,15 +1,15 @@
 {
-  "lastUpdated": "2026-12-04T18:07:01.411309+00:00",
+  "lastUpdated": "2026-12-04T19:07:01.349337+00:00",
   "indices": {
     "btc": {
-      "value": 12,
+      "value": 8,
       "classification": "Extreme Fear",
       "source": "https://cfgi.io/bitcoin-fear-greed-index/",
       "sourceName": "CFGI",
       "timeframe": "1d",
-      "sourcePublishedAt": "2026-12-04T17:55:55+00:00",
+      "sourcePublishedAt": "2026-12-04T18:51:36+00:00",
       "status": "ok",
-      "lastCheckedAt": "2026-12-04T18:07:01.411309+00:00"
+      "lastCheckedAt": "2026-12-04T19:07:01.349337+00:00"
     },
     "eth": {
       "value": 29,
@@ -17,9 +17,9 @@
       "source": "https://cfgi.io/ethereum-fear-greed-index/",
       "sourceName": "CFGI",
       "timeframe": "1d",
-      "sourcePublishedAt": "2026-12-04T17:55:55+00:00",
+      "sourcePublishedAt": "2026-12-04T18:51:36+00:00",
       "status": "ok",
-      "lastCheckedAt": "2026-12-04T18:07:01.411309+00:00"
+      "lastCheckedAt": "2026-12-04T19:07:01.349337+00:00"
     }
   }
 }
