@@ -24,43 +24,43 @@
     {
       "symbol": "IBTC.XA",
       "name": "Monochrome Bitcoin ETF",
-      "price": 7.02,
-      "change": -10.23,
+      "price": 7.03,
+      "change": -10.1,
       "type": "stock"
     },
     {
       "symbol": "VBTC.AX",
       "name": "Vaneck Bitcoin ETF",
-      "price": 15.8,
+      "price": 14.13,
       "change": 0,
       "type": "stock"
     },
     {
       "symbol": "VAS.AX",
       "name": "Vanguard Australian Shares Index ETF",
-      "price": 113.48,
-      "change": 0,
+      "price": 113.98,
+      "change": 0.44,
       "type": "stock"
     },
     {
       "symbol": "VEU.AX",
       "name": "Vanguard FTSE All-world ex-US ETF",
-      "price": 119.43,
+      "price": 120.02,
       "change": 0,
       "type": "stock"
     },
     {
       "symbol": "IVV.AX",
       "name": "iShares S&P 500 ETF",
-      "price": 73.96,
-      "change": 0,
+      "price": 73.83,
+      "change": -0.18,
       "type": "stock"
     },
     {
       "symbol": "NDQ.AX",
       "name": "BetaShares NASDAQ 100 ETF",
-      "price": 59.59,
-      "change": 0,
+      "price": 59.65,
+      "change": 0.1,
       "type": "stock"
     },
     {
@@ -108,15 +108,15 @@
     {
       "symbol": "GOLD",
       "name": "Gold/oz",
-      "price": 3783.3,
-      "change": 0,
+      "price": 3821.3999,
+      "change": 1.01,
       "type": "commodity"
     },
     {
       "symbol": "SILVER",
       "name": "Silver/oz",
-      "price": 46.123,
-      "change": 0.96,
+      "price": 46.665,
+      "change": 2.15,
       "type": "commodity"
     },
     {
@@ -129,17 +129,17 @@
     {
       "symbol": "CL",
       "name": "WTI Crude",
-      "price": 83.15,
-      "change": 0,
+      "price": 82.93,
+      "change": -0.26,
       "type": "commodity"
     },
     {
       "symbol": "USDAUD",
       "name": "USD/AUD",
-      "price": 1.5187,
-      "change": 0.54,
+      "price": 1.5176,
+      "change": 0.47,
       "type": "forex"
     }
   ],
-  "lastUpdated": "2026-12-07T10:15:13.609812"
+  "lastUpdated": "2026-12-07T10:20:14.595840"
 }
