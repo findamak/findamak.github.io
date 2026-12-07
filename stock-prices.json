@@ -3,15 +3,15 @@
     {
       "symbol": "IREN",
       "name": "Iris Energy",
-      "price": 13.24,
-      "change": -8.56,
+      "price": 13.3001,
+      "change": -8.15,
       "type": "stock"
     },
     {
       "symbol": "LLY",
       "name": "Eli Lilly",
-      "price": 1421.11,
-      "change": -0.21,
+      "price": 1423.09,
+      "change": -0.07,
       "type": "stock"
     },
     {
@@ -66,56 +66,56 @@
     {
       "symbol": "GPIX",
       "name": "Goldman Sachs Income ETF",
-      "price": 52.11,
-      "change": -0.95,
+      "price": 52.09,
+      "change": -0.99,
       "type": "stock"
     },
     {
       "symbol": "QQQI",
       "name": "Neos Nasdaq 100 Income ETF",
-      "price": 48.305,
-      "change": -1.42,
+      "price": 48.275,
+      "change": -1.48,
       "type": "stock"
     },
     {
       "symbol": "MRVL",
       "name": "Marvell Technology",
-      "price": 146.675,
-      "change": -3.45,
+      "price": 146.16,
+      "change": -3.79,
       "type": "stock"
     },
     {
       "symbol": "GLW",
       "name": "Corning Inc",
-      "price": 107.21,
-      "change": -5.07,
+      "price": 107.15,
+      "change": -5.12,
       "type": "stock"
     },
     {
       "symbol": "SPX",
       "name": "S&P 500",
-      "price": 7216.4199,
-      "change": -1.11,
+      "price": 7215.25,
+      "change": -1.12,
       "type": "index"
     },
     {
       "symbol": "NDX",
       "name": "NASDAQ 100",
-      "price": 26450.0566,
-      "change": -1.66,
+      "price": 26430.3516,
+      "change": -1.73,
       "type": "index"
     },
     {
       "symbol": "GOLD",
       "name": "Gold/oz",
-      "price": 3804.5,
+      "price": 3803.3999,
       "change": 0,
       "type": "commodity"
     },
     {
       "symbol": "SILVER",
       "name": "Silver/oz",
-      "price": 45.48,
+      "price": 45.43,
       "change": 0,
       "type": "commodity"
     },
@@ -129,17 +129,17 @@
     {
       "symbol": "CL",
       "name": "WTI Crude",
-      "price": 81.3,
+      "price": 81.32,
       "change": 0,
       "type": "commodity"
     },
     {
       "symbol": "USDAUD",
       "name": "USD/AUD",
-      "price": 1.5182,
-      "change": 0.51,
+      "price": 1.5181,
+      "change": 0.5,
       "type": "forex"
     }
   ],
-  "lastUpdated": "2026-12-08T07:50:12.987185"
+  "lastUpdated": "2026-12-08T07:55:12.424140"
 }
