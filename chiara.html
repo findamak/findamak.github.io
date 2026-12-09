@@ -183,122 +183,124 @@ a { color: #f8fbff; }
     var pageId = "chiara";
         var exercises = [
   {
+    "type": "choice",
+    "title": "Place value",
+    "question": "What is the value of the digit 7 in 472?",
+    "prompt": "Check whether the digit is in the hundreds, tens or ones place.",
+    "options": [
+      "A) 7",
+      "B) 70",
+      "C) 700",
+      "D) 47"
+    ],
+    "answer": "B) 70"
+  },
+  {
     "type": "input",
-    "title": "Seedling trays",
-    "question": "A gardener fills 6 trays with 4 seedlings in each tray. How many seedlings are there altogether?",
-    "prompt": "Count equal groups. Write a number.",
+    "title": "Ribbon length",
+    "question": "A ribbon is 85 cm long. Priya cuts off 28 cm. How many centimetres remain?",
+    "prompt": "Subtract the length cut off. Enter a number.",
     "options": [],
-    "answer": "24"
+    "answer": "57"
   },
   {
     "type": "choice",
-    "title": "Sharing a slice",
-    "question": "A slice is cut into 8 equal pieces. Zara eats 2 pieces. What fraction of the whole slice does she eat?",
-    "prompt": "Compare the pieces eaten with the total number of equal pieces.",
+    "title": "Reading a timetable",
+    "question": "A puppet show starts at 10:15 am and lasts 30 minutes. When does it finish?",
+    "prompt": "Move forward half an hour from the starting time.",
     "options": [
-      "A) One half",
-      "B) One eighth",
-      "C) One quarter",
-      "D) Three quarters"
+      "A) 10:30 am",
+      "B) 11:15 am",
+      "C) 10:35 am",
+      "D) 10:45 am"
     ],
-    "answer": "C) One quarter"
+    "answer": "D) 10:45 am"
   },
   {
     "type": "input",
-    "title": "Market change",
-    "question": "Ben pays for a $6.35 notebook with a $10 note. How much change should he receive?",
-    "prompt": "Write the amount in dollars, using two digits after the decimal point.",
+    "title": "Spelling a plural",
+    "question": "Write the plural of 'leaf' to complete: Dry ___ covered the path.",
+    "prompt": "The ending changes when this word means more than one.",
+    "options": [],
+    "answer": "leaves"
+  },
+  {
+    "type": "choice",
+    "title": "Spelling a linking word",
+    "question": "Which spelling correctly completes: I wore boots ___ the ground was muddy?",
+    "prompt": "Choose the correctly spelt word that introduces a reason.",
+    "options": [
+      "A) because",
+      "B) becuase",
+      "C) becaus",
+      "D) beacause"
+    ],
+    "answer": "A) because"
+  },
+  {
+    "type": "choice",
+    "title": "Spelling a time word",
+    "question": "Which word is spelt correctly and means the day after today?",
+    "prompt": "Look carefully at the number of m's and r's.",
+    "options": [
+      "A) tomorow",
+      "B) tommorrow",
+      "C) tomorrow",
+      "D) tommorow"
+    ],
+    "answer": "C) tomorrow"
+  },
+  {
+    "type": "choice",
+    "title": "Matching subjects and verbs",
+    "question": "Which word completes this sentence correctly? The puppies ___ hungry.",
+    "prompt": "Choose the verb that agrees with more than one puppy.",
+    "options": [
+      "A) is",
+      "B) are",
+      "C) am",
+      "D) was"
+    ],
+    "answer": "B) are"
+  },
+  {
+    "type": "choice",
+    "title": "Ending a question",
+    "question": "Which sentence has the correct end punctuation for a direct question?",
+    "prompt": "Think about the mark used when someone asks for information.",
+    "options": [
+      "A) Where is my library card.",
+      "B) Where is my library card!",
+      "C) Where is my library card,",
+      "D) Where is my library card?"
+    ],
+    "answer": "D) Where is my library card?"
+  },
+  {
+    "type": "choice",
+    "title": "Finding clues",
+    "question": "Luca came inside with a dripping umbrella and wet boots. What was the weather most likely like outside?",
+    "prompt": "Use both clues to work out what probably happened.",
+    "options": [
+      "A) Rainy",
+      "B) Dry and sunny",
+      "C) Dry and windy",
+      "D) Hot and dry"
+    ],
+    "answer": "A) Rainy"
+  },
+  {
+    "type": "input",
+    "title": "Following instructions",
+    "question": "To make a bookmark, first cut a card strip, next decorate it, then punch a hole, and finally add a ribbon. What must you do just before punching the hole?",
+    "prompt": "Find the step immediately before making the hole.",
     "options": [],
     "answer": [
-      "3.65",
-      "$3.65"
+      "decorate it",
+      "decorate the strip",
+      "decorate the card strip",
+      "decorate"
     ]
-  },
-  {
-    "type": "choice",
-    "title": "Correct spelling",
-    "question": "Which word correctly completes this sentence? We packed a picnic for the school ___.",
-    "prompt": "Choose the correctly spelt word for an outing.",
-    "options": [
-      "A) excursion",
-      "B) excurshun",
-      "C) excersion",
-      "D) excurtion"
-    ],
-    "answer": "A) excursion"
-  },
-  {
-    "type": "input",
-    "title": "Add a suffix",
-    "question": "Add 'ing' to 'swim' to complete: The children are ___ in the pool.",
-    "prompt": "Think about whether the final consonant needs to be doubled.",
-    "options": [],
-    "answer": "swimming"
-  },
-  {
-    "type": "choice",
-    "title": "Australian spelling",
-    "question": "Which is the correct Australian spelling for the middle of something?",
-    "prompt": "Look carefully at the order of the final letters.",
-    "options": [
-      "A) centure",
-      "B) sentre",
-      "C) centere",
-      "D) centre"
-    ],
-    "answer": "D) centre"
-  },
-  {
-    "type": "choice",
-    "title": "Showing ownership",
-    "question": "One girl owns a helmet. Which sentence uses an apostrophe correctly?",
-    "prompt": "An apostrophe can show that something belongs to someone.",
-    "options": [
-      "A) The girls helmet is red.",
-      "B) The girl's helmet is red.",
-      "C) The girls' helmet is red.",
-      "D) The girl helmet's is red."
-    ],
-    "answer": "B) The girl's helmet is red."
-  },
-  {
-    "type": "choice",
-    "title": "Past tense",
-    "question": "Which word completes this sentence correctly? Yesterday, the wind ___ the gate shut.",
-    "prompt": "Choose the verb that tells what happened in the past.",
-    "options": [
-      "A) blow",
-      "B) blowing",
-      "C) blew",
-      "D) blows"
-    ],
-    "answer": "C) blew"
-  },
-  {
-    "type": "choice",
-    "title": "Reading clues",
-    "question": "Before opening the bakery, Dev kneaded dough and put loaves in the oven. What was Dev preparing?",
-    "prompt": "Use the clues about dough, loaves and an oven.",
-    "options": [
-      "A) Bread",
-      "B) Fruit salad",
-      "C) Lemonade",
-      "D) Ice cream"
-    ],
-    "answer": "A) Bread"
-  },
-  {
-    "type": "choice",
-    "title": "Race order",
-    "question": "In a race with no ties, Finn finished ahead of Ruby. Ruby finished ahead of Omar. Who finished last among these three?",
-    "prompt": "Put the three runners in order using both clues.",
-    "options": [
-      "A) Finn",
-      "B) Ruby",
-      "C) They finished together",
-      "D) Omar"
-    ],
-    "answer": "D) Omar"
   }
 ];</script>
   <script>

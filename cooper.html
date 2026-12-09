@@ -184,56 +184,80 @@ a { color: #f8fbff; }
     var exercises = [
   {
     "type": "choice",
-    "title": "Starting sound",
-    "question": "Which word starts with the same sound as 'sun'?",
+    "title": "Starting sounds",
+    "question": "Which word starts with the same sound as 'fish'?",
     "prompt": "Say each word slowly and listen to its first sound.",
     "options": [
-      "A) bed",
-      "B) sock",
-      "C) cup",
-      "D) tap"
+      "A) van",
+      "B) pig",
+      "C) fan",
+      "D) top"
     ],
-    "answer": "B) sock"
+    "answer": "C) fan"
   },
   {
     "type": "input",
-    "title": "Last letter",
-    "question": "What is the last letter in 'hen'?",
-    "prompt": "Read the letters from left to right. Write one letter.",
+    "title": "Finding a letter",
+    "question": "What letter is in the middle of 'cup'?",
+    "prompt": "Look at the letter between the first and last letters.",
     "options": [],
-    "answer": "n"
+    "answer": "u"
   },
   {
     "type": "choice",
     "title": "Rhyming words",
-    "question": "Which word rhymes with 'cake'?",
-    "prompt": "Listen for matching sounds at the ends of the words.",
-    "options": [
-      "A) car",
-      "B) cook",
-      "C) kite",
-      "D) lake"
-    ],
-    "answer": "D) lake"
-  },
-  {
-    "type": "choice",
-    "title": "Read a word",
-    "question": "Which word names an animal that says 'woof'?",
-    "prompt": "Sound out each short word.",
+    "question": "Which word rhymes with 'log'?",
+    "prompt": "Listen for words with the same ending sound.",
     "options": [
       "A) dog",
-      "B) dig",
-      "C) dot",
-      "D) den"
+      "B) leg",
+      "C) lid",
+      "D) bag"
     ],
     "answer": "A) dog"
   },
   {
+    "type": "choice",
+    "title": "Making a word",
+    "question": "Which word is made by putting these letters together in order: m, a, p?",
+    "prompt": "Blend the letter sounds from left to right.",
+    "options": [
+      "A) mop",
+      "B) mat",
+      "C) tap",
+      "D) map"
+    ],
+    "answer": "D) map"
+  },
+  {
     "type": "input",
-    "title": "Counting buttons",
-    "question": "Count these buttons: red, blue, green, yellow, pink, white. How many buttons are listed?",
-    "prompt": "Touch each colour word once as you count. Write a number.",
+    "title": "Counting toys",
+    "question": "A shelf holds a kite, a doll, a drum, a truck and a ball. How many toys are on the shelf?",
+    "prompt": "Count each named toy once. Enter a number.",
+    "options": [],
+    "answer": [
+      "5",
+      "five"
+    ]
+  },
+  {
+    "type": "choice",
+    "title": "Adding blocks",
+    "question": "Noah has 2 blocks and gets 3 more. How many blocks does he have altogether?",
+    "prompt": "Start with two and count on three more.",
+    "options": [
+      "A) 4",
+      "B) 5",
+      "C) 6",
+      "D) 3"
+    ],
+    "answer": "B) 5"
+  },
+  {
+    "type": "input",
+    "title": "Taking away",
+    "question": "There are 7 ducks in a pond. One duck leaves. How many ducks stay in the pond?",
+    "prompt": "Count back one from seven. Enter a number.",
     "options": [],
     "answer": [
       "6",
@@ -241,67 +265,43 @@ a { color: #f8fbff; }
     ]
   },
   {
-    "type": "input",
-    "title": "More shells",
-    "question": "Evie finds 3 shells. Then she finds 1 more. How many shells does she have now?",
-    "prompt": "Start with three and count on.",
-    "options": [],
-    "answer": [
-      "4",
-      "four"
-    ]
-  },
-  {
     "type": "choice",
-    "title": "Snack time",
-    "question": "There are 4 crackers on a plate. Max eats 2. How many crackers are left?",
-    "prompt": "Take away the crackers Max eats.",
-    "options": [
-      "A) 1",
-      "B) 3",
-      "C) 2",
-      "D) 6"
-    ],
-    "answer": "C) 2"
-  },
-  {
-    "type": "choice",
-    "title": "Round shape",
-    "question": "Which flat shape is round with no corners?",
-    "prompt": "Think about the edge of each shape.",
+    "title": "Shape corners",
+    "question": "Which flat shape has exactly 3 corners?",
+    "prompt": "Think about the corners of each shape.",
     "options": [
       "A) Square",
       "B) Circle",
       "C) Triangle",
       "D) Rectangle"
     ],
-    "answer": "B) Circle"
+    "answer": "C) Triangle"
   },
   {
     "type": "choice",
-    "title": "Colour pattern",
-    "question": "A bead pattern goes: red, blue, red, blue, red. What colour comes next?",
-    "prompt": "Look for the two colours taking turns.",
+    "title": "Action pattern",
+    "question": "An action pattern repeats: clap, clap, hop, clap, clap, hop. What action comes next?",
+    "prompt": "Find the group of three actions that keeps repeating.",
     "options": [
-      "A) Green",
-      "B) Red",
-      "C) Yellow",
-      "D) Blue"
+      "A) Clap",
+      "B) Hop",
+      "C) Spin",
+      "D) Sit"
     ],
-    "answer": "D) Blue"
+    "answer": "A) Clap"
   },
   {
     "type": "choice",
-    "title": "Welcoming someone",
-    "question": "A new child wants to join your game. There is room for another player. What is a kind thing to say?",
-    "prompt": "Choose words that help someone feel welcome.",
+    "title": "Helping a friend",
+    "question": "A friend's crayons spill onto the floor. What is a helpful thing to do?",
+    "prompt": "Choose the action that helps your friend fix the problem.",
     "options": [
-      "A) You can play with us.",
-      "B) Go away.",
-      "C) Nobody wants you here.",
-      "D) You must watch forever."
+      "A) Hide the crayons",
+      "B) Kick the crayons away",
+      "C) Laugh and walk away",
+      "D) Help pick up the crayons"
     ],
-    "answer": "A) You can play with us."
+    "answer": "D) Help pick up the crayons"
   }
 ];</script>
   <script>
