@@ -11,7 +11,7 @@
       "symbol": "LLY",
       "name": "Eli Lilly",
       "price": 1407.6899,
-      "change": 0,
+      "change": -1.15,
       "type": "stock"
     },
     {
@@ -74,7 +74,7 @@
       "symbol": "QQQI",
       "name": "Neos Nasdaq 100 Income ETF",
       "price": 48.98,
-      "change": 0,
+      "change": 0.53,
       "type": "stock"
     },
     {
@@ -108,38 +108,38 @@
     {
       "symbol": "GOLD",
       "name": "Gold/oz",
-      "price": 3802.2,
-      "change": 0.01,
+      "price": 3795.3999,
+      "change": -0.17,
       "type": "commodity"
     },
     {
       "symbol": "SILVER",
       "name": "Silver/oz",
-      "price": 45.59,
-      "change": 0.27,
+      "price": 45.455,
+      "change": -0.03,
       "type": "commodity"
     },
     {
       "symbol": "BZ",
       "name": "Brent Crude",
-      "price": 87.98,
-      "change": -1.92,
+      "price": 87.93,
+      "change": -1.97,
       "type": "commodity"
     },
     {
       "symbol": "CL",
       "name": "WTI Crude",
-      "price": 82.06,
-      "change": 0.06,
+      "price": 82.05,
+      "change": 0.05,
       "type": "commodity"
     },
     {
       "symbol": "USDAUD",
       "name": "USD/AUD",
-      "price": 1.5168,
-      "change": -0.24,
+      "price": 1.5166,
+      "change": -0.25,
       "type": "forex"
     }
   ],
-  "lastUpdated": "2026-12-10T17:15:25.821424"
+  "lastUpdated": "2026-12-10T17:20:13.068536"
 }
