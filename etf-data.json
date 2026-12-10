@@ -1,11 +1,16 @@
 {
-  "totalHoldingsBTC": 1176849,
+  "totalHoldingsBTC": 1180356,
   "flows": {
-    "1day": 8212,
-    "7day": -8427,
-    "30day": -111279
+    "1day": 3733,
+    "7day": -9322,
+    "30day": -111466
   },
   "history": [
+    {
+      "date": "2026-12-11",
+      "totalBTC": 1180356,
+      "dailyFlow": 3733
+    },
     {
       "date": "2026-12-10",
       "totalBTC": 1176849,
@@ -35,12 +40,7 @@
       "date": "2026-12-05",
       "totalBTC": 1174283,
       "dailyFlow": -14618
-    },
-    {
-      "date": "2026-12-04",
-      "totalBTC": 1187988,
-      "dailyFlow": 3665
     }
   ],
-  "lastUpdated": "2026-12-10T06:00:05.615318"
+  "lastUpdated": "2026-12-11T06:00:05.406264"
 }
