@@ -1,24 +1,24 @@
 {
-  "lastUpdated": "2026-12-10T21:00:03+00:00",
+  "lastUpdated": "2026-12-11T21:00:02+00:00",
   "disclaimer": "Research only \u2014 not financial advice. Figures are in US dollars unless stated otherwise.",
   "prices": {
     "IREN": {
-      "price": 13.71,
-      "date": "2026-12-10",
+      "price": 12.05,
+      "date": "2026-12-11",
       "returns": {
-        "30d": -30.5,
-        "90d": -68.7,
-        "1y": -68.8
+        "30d": -42.2,
+        "90d": -72.1,
+        "1y": -70.0
       },
       "source": "https://finance.yahoo.com/quote/IREN"
     },
     "HUT": {
-      "price": 59.19,
-      "date": "2026-12-10",
+      "price": 56.0,
+      "date": "2026-12-11",
       "returns": {
-        "30d": 4.3,
-        "90d": -40.0,
-        "1y": 26.6
+        "30d": -8.3,
+        "90d": -38.5,
+        "1y": 35.6
       },
       "source": "https://finance.yahoo.com/quote/HUT"
     }
@@ -39,7 +39,7 @@
       "status": "last verified"
     }
   },
-  "dailyRead": "HUT has held up better over the last 30 trading days (IREN -30.5%, HUT +4.3%). This is price performance, not total return or investment advice.",
+  "dailyRead": "HUT has held up better over the last 30 trading days (IREN -42.2%, HUT -8.3%). This is price performance, not total return or investment advice.",
   "comparison": [
     {
       "title": "IREN \u2014 nearer-term AI-cloud execution",
