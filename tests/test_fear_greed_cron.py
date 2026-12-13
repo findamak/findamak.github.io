@@ -40,6 +40,14 @@ class CronTests(unittest.TestCase):
             self.assertEqual(json.loads(git('show', 'main:fear-greed.json', cwd=remote)), {'test': True})
             self.assertEqual(git('diff-tree', '--no-commit-id', '--name-only', '-r', 'main', cwd=remote).strip(), 'fear-greed.json')
 
+            # Failed refresh must not publish an unrelated local snapshot.
+            (seed / 'fetch-fear-greed.py').write_text('raise SystemExit(2)\n')
+            (seed / 'fear-greed.json').write_text('{}')
+            failed = subprocess.run(['bash', str(WRAPPER)], cwd=seed, env=env, capture_output=True)
+            self.assertEqual(failed.returncode, 2)
+            self.assertEqual(json.loads(git('show', 'main:fear-greed.json', cwd=remote)), {'test': True})
+            self.assertEqual((seed / 'fear-greed.json').read_text(), '{}')
+
     def test_conflicting_rebase_restores_original_branch(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

@@ -34,7 +34,7 @@ sync_remote
 status=0
 /usr/bin/python3 fetch-fear-greed.py || status=$?
 # Only complete CMC snapshots replace the previous data file.
-if [[ -n "$(git status --porcelain -- fear-greed.json)" ]]; then
+if (( status == 0 )) && [[ -n "$(git status --porcelain -- fear-greed.json)" ]]; then
     git add -- fear-greed.json
     git commit --only -m 'Update Fear & Greed readings' -- fear-greed.json
 fi
