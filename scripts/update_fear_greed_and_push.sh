@@ -33,7 +33,7 @@ sync_remote() {
 sync_remote
 status=0
 /usr/bin/python3 fetch-fear-greed.py || status=$?
-# Publish successful assets AND truthful error/stale states for failed ones.
+# Only complete CMC snapshots replace the previous data file.
 if [[ -n "$(git status --porcelain -- fear-greed.json)" ]]; then
     git add -- fear-greed.json
     git commit --only -m 'Update Fear & Greed readings' -- fear-greed.json

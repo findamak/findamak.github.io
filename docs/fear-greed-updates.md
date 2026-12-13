@@ -1,26 +1,14 @@
-# Fear & Greed updates
+# CMC Crypto Fear & Greed Index
 
-The dashboard uses **CFGI's separate Bitcoin and Ethereum 1D readings**. These
-are not Alternative.me's crypto-wide index and are not the former
-BitcoinFear/EthereumFear social posts. The source links on each dial disclose
-the provider and timeframe. The old Nitter RSS endpoints returned HTTP 410 Gone,
-leaving both dials frozen at 20 August 2026 despite an active hourly cron.
+`fetch-fear-greed.py` reads CoinMarketCap’s chart endpoint and uses the
+`historicalValues` summary from https://coinmarketcap.com/charts/fear-and-greed-index/.
+Use the provider’s classifications, periods and annual extrema, not local calendar
+calculations. Scores and timestamps come from the same snapshot. Extreme dates
+are UTC, and the current reading uses the viewer’s local time.
 
-`fetch-fear-greed.py` reads each asset's structured Next.js JSON from its public
-CFGI page. Values, classifications and UTC observation times come from the same
-`current` record. Labels are preserved, not recalculated with another provider's
-thresholds. If that schema changes, parsing fails closed.
-
-- Each source is fetched independently. Failure retains its last-known reading
-  and original source timestamp, marks it `error`, and does not block the other.
-- A source observation older than three hours is marked `stale`. Future-dated
-  readings beyond five minutes are rejected. Browser rendering also checks age,
-  so a stopped scheduler cannot leave old data looking current.
-- `sourcePublishedAt` is the observation time displayed on the card.
-  `lastCheckedAt` and top-level `lastUpdated` are pipeline attempt times only.
-- JSON is atomically replaced. Generation does not commit or push. A nonzero
-  generator exit means at least one asset is stale/unavailable; the wrapper
-  still publishes the honest partial result before returning that status.
+A failed or incomplete fetch leaves the previous JSON untouched. Reject source
+times over five minutes ahead or current readings older than 24 hours. The browser
+also marks retained readings stale after 24 hours. No credentials are needed.
 
 ## Local automation
 
@@ -54,7 +42,7 @@ bash -n scripts/update_fear_greed_and_push.sh
 ```
 
 To verify production, check the timestamped cron log, the latest Pages deployment,
-`https://findamak.github.io/fear-greed.json` and both dials on
+`https://findamak.github.io/fear-greed.json` and the CMC card on
 `https://findamak.github.io/dashboard.html`. Confirm **source** dates, not just
 pipeline timestamps. If a provider stops publishing, fix the provider/parser;
 never stamp a cached observation with the current date.

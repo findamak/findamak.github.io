@@ -238,12 +238,12 @@
     }
     .subtitle { max-width: 760px; font-size: 1.06rem; margin-top: 22px; }
     .value, .price-value, .stock-price, .etf-card-value, .flow-value, .crypto-name, .stock-symbol, .fg-dial-value { font-weight: 700; color: var(--text); }
-    .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+    .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
     .stock-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
     .etf-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
     .etf-flows { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem; }
     .price-header, .x-tweet-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
-    .price-with-dial { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
+    .price-body { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
     .crypto-icon { width: 40px; height: 40px; border-radius: 50%; }
     .price-value { font-size: clamp(1.55rem, 4vw, 2rem); margin-bottom: 0.5rem; }
     .stock-price, .etf-card-value { font-size: 1.5rem; }
@@ -260,8 +260,20 @@
     .negative, .trend-bearish, .price-change.negative, .stock-change.negative, .flow-value.negative { color: var(--danger); }
     .price-change.positive, .pill.bullish { background: rgba(56, 217, 198, 0.14); color: var(--success); }
     .price-change.negative, .pill.bearish { background: rgba(255, 107, 138, 0.14); color: var(--danger); }
-    .fg-dial-wrap { display: flex; flex-direction: column; align-items: center; min-width: 96px; }
-    .fg-dial-title { margin-bottom: 0.35rem; font-size: 0.72rem; color: var(--text); text-align: center; font-weight: 600; }
+    .cmc-card { padding: 20px; font-variant-numeric: tabular-nums; }
+    .cmc-card .crypto-name { display: block; margin-bottom: 12px; }
+    .cmc-summary { display: flex; align-items: center; gap: 16px; }
+    .cmc-current { text-align: center; font-size: .82rem; font-weight: 700; }
+    .cmc-current .fg-dial { margin: 0 auto 5px; --dial-value: 0; }
+    .cmc-history { flex: 1; }
+    .cmc-history div, .cmc-range div { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; }
+    .cmc-history div { padding: 4px 0; }
+    .cmc-history, .cmc-range { font-size: .84rem; color: var(--muted); }
+    .cmc-card b { font-size: 1rem; }
+    .cmc-range { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border-top: 1px solid var(--border); margin: 12px 0 8px; padding-top: 8px; }
+    .cmc-range time { display: block; font-size: .76rem; }
+    .cmc-card .fg-dial-updated { font-size: .76rem; }
+    @media (max-width: 390px) { .cmc-summary, .cmc-range { gap: 8px; } .cmc-card { padding: 14px; } }
     .fg-dial {
       --dial-color: var(--muted);
       --dial-value: 50;
@@ -355,18 +367,9 @@
                         <div class="crypto-symbol">BTC</div>
                     </div>
                 </div>
-                <div class="price-with-dial">
+                <div class="price-body">
                     <div class="price-value" id="btc-price">
                         <span class="loading">Loading...</span>
-                    </div>
-                    <div class="fg-dial-wrap">
-                        <div class="fg-dial-title">BTC Fear & Greed</div>
-                        <div class="fg-dial" id="btc-fg-dial" style="--dial-value: 0; --dial-color: #8b949e;">
-                            <span class="fg-dial-value" id="btc-fg-value">--</span>
-                        </div>
-                        <div class="fg-dial-label" id="btc-fg-label">--</div>
-                        <div class="fg-dial-updated" id="btc-fg-updated">Source: --</div>
-                        <a class="fg-dial-updated" id="btc-fg-source" href="https://cfgi.io/bitcoin-fear-greed-index/" target="_blank" rel="noopener">CFGI · 1D reading</a>
                     </div>
                 </div>
                 <div class="price-change" id="btc-change">
@@ -384,24 +387,35 @@
                         <div class="crypto-symbol">ETH</div>
                     </div>
                 </div>
-                <div class="price-with-dial">
+                <div class="price-body">
                     <div class="price-value" id="eth-price">
                         <span class="loading">Loading...</span>
-                    </div>
-                    <div class="fg-dial-wrap">
-                        <div class="fg-dial-title">ETH Fear & Greed</div>
-                        <div class="fg-dial" id="eth-fg-dial" style="--dial-value: 0; --dial-color: #8b949e;">
-                            <span class="fg-dial-value" id="eth-fg-value">--</span>
-                        </div>
-                        <div class="fg-dial-label" id="eth-fg-label">--</div>
-                        <div class="fg-dial-updated" id="eth-fg-updated">Source: --</div>
-                        <a class="fg-dial-updated" id="eth-fg-source" href="https://cfgi.io/ethereum-fear-greed-index/" target="_blank" rel="noopener">CFGI · 1D reading</a>
                     </div>
                 </div>
                 <div class="price-change" id="eth-change">
                     --
                 </div>
                 <div class="price-updated" id="eth-updated">Updated: --</div>
+            </div>
+
+            <div class="price-card cmc-card">
+                <a class="crypto-name" href="https://coinmarketcap.com/charts/fear-and-greed-index/" target="_blank" rel="noopener">CMC Crypto Fear &amp; Greed Index</a>
+                <div class="cmc-summary">
+                    <div class="cmc-current">
+                        <div class="fg-dial" id="cmc-dial"><span class="fg-dial-value" id="cmc-now">--</span></div>
+                        <span id="cmc-label">--</span>
+                    </div>
+                    <div class="cmc-history" aria-label="Historical values">
+                        <div>Yesterday <b id="cmc-yesterday">--</b></div>
+                        <div>Last week <b id="cmc-lastWeek">--</b></div>
+                        <div>Last month <b id="cmc-lastMonth">--</b></div>
+                    </div>
+                </div>
+                <div class="cmc-range">
+                    <section><div>Yearly high <b id="cmc-yearlyHigh">--</b></div><time id="cmc-yearlyHigh-date"></time></section>
+                    <section><div>Yearly low <b id="cmc-yearlyLow">--</b></div><time id="cmc-yearlyLow-date"></time></section>
+                </div>
+                <div id="cmc-updated" class="fg-dial-updated">Loading...</div>
             </div>
         </div>
 
@@ -536,49 +550,41 @@
                 'Greed': '#3fb950', 'Extreme Greed': '#2ea043'}[classification] || '#8b949e';
         }
 
-        function updateFearGreedDial(symbol, entry) {
-            const dial = document.getElementById(`${symbol}-fg-dial`);
-            const valueEl = document.getElementById(`${symbol}-fg-value`);
-            const labelEl = document.getElementById(`${symbol}-fg-label`);
-            const updatedEl = document.getElementById(`${symbol}-fg-updated`);
-            const sourceEl = document.getElementById(`${symbol}-fg-source`);
-            if (!dial || !valueEl || !labelEl || !updatedEl) return;
-
-            const valid = Number.isFinite(entry?.value) && entry.value >= 0 && entry.value <= 100;
-            const published = new Date(entry?.sourcePublishedAt || '');
-            const age = Date.now() - published.getTime();
-            // Recompute in the browser: even a stopped cron must become visibly stale.
-            const stale = !Number.isFinite(age) || age > 3 * 3600000 || age < -300000 || entry?.status === 'stale';
-            const unavailable = !valid || entry?.status === 'error';
-            dial.style.setProperty('--dial-value', valid ? entry.value : 0);
-            dial.style.setProperty('--dial-color', stale || unavailable ? '#8b949e' : getFearGreedColor(entry.classification));
-            valueEl.textContent = valid ? entry.value : '--';
-            labelEl.textContent = unavailable ? 'Source unavailable' : `${stale ? 'Stale · ' : ''}${entry.classification || 'Fear & Greed'}`;
-            updatedEl.textContent = Number.isFinite(published.getTime())
-                ? `Source: ${published.toLocaleString('en-AU', {day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'})}${unavailable || stale ? ' (last known)' : ''}`
-                : 'Source date unavailable';
-            if (sourceEl) {
-                sourceEl.textContent = entry?.sourceName === 'CFGI' ? 'CFGI · 1D reading' : 'Source';
-                if (/^https:\/\/cfgi\.io\/(bitcoin|ethereum)-fear-greed-index\/$/.test(entry?.source || '')) {
-                    sourceEl.href = entry.source;
-                } else {
-                    sourceEl.removeAttribute('href');
+        function renderCMC(data) {
+            const el = key => document.getElementById('cmc-' + key);
+            const keys = ['now', 'yesterday', 'lastWeek', 'lastMonth', 'yearlyHigh', 'yearlyLow'];
+            const ok = keys.every(key => {
+                const item = data?.[key];
+                return item && Number.isInteger(item.score) && item.score >= 0 && item.score <= 100 &&
+                    typeof item.name === 'string' && Number.isInteger(item.timestamp) && item.timestamp > 0 &&
+                    item.timestamp * 1000 <= Date.now() + 300000;
+            });
+            const stale = ok && Date.now() - data.now.timestamp * 1000 > 86400000;
+            for (const key of keys) {
+                const item = ok ? data[key] : null;
+                el(key).textContent = item ? item.score : '--';
+                el(key).title = item ? item.name : '';
+                el(key).style.color = item && !stale ? getFearGreedColor(item.name) : 'var(--muted)';
+                if (key.startsWith('yearly')) {
+                    el(key + '-date').textContent = item ? new Date(item.timestamp * 1000).toLocaleDateString('en-AU',
+                        {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'}) : '';
                 }
             }
+            el('dial').style.setProperty('--dial-value', ok ? data.now.score : 0);
+            el('dial').style.setProperty('--dial-color', el('now').style.color);
+            el('label').textContent = ok ? data.now.name : '--';
+            el('updated').textContent = ok ? (stale ? 'Stale · ' : '') + 'CMC · ' +
+                new Date(data.now.timestamp * 1000).toLocaleString('en-AU', {
+                    day:'numeric', month:'short', hour:'numeric', minute:'2-digit', timeZoneName:'short'
+                }) : 'CMC unavailable';
         }
 
         async function fetchFearGreedData() {
             try {
                 const response = await fetch(FEAR_GREED_URL + '?t=' + Date.now());
-                if (!response.ok) throw new Error('Failed to load fear & greed data');
-                const data = await response.json();
-
-                updateFearGreedDial('btc', data.indices?.btc);
-                updateFearGreedDial('eth', data.indices?.eth);
+                renderCMC(response.ok ? await response.json() : null);
             } catch (error) {
-                console.error('Error fetching fear & greed data:', error);
-                updateFearGreedDial('btc', null);
-                updateFearGreedDial('eth', null);
+                renderCMC(null);
             }
         }
 
