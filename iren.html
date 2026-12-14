@@ -184,13 +184,18 @@
       <div class="panel"><dt>90 sessions</dt><dd id="p90">—</dd></div>
       <div class="panel"><dt>252 sessions</dt><dd id="p252">—</dd></div>
     </dl>
-    <p class="meta"><span id="asof">Loading market data…</span> · <a href="https://finance.yahoo.com/quote/IREN/history/">Yahoo Finance</a> · Price returns, excluding dividends. Prices checked daily; research reviewed separately.</p>
+    <p class="meta"><span id="asof">Loading market data…</span> · <a href="https://finance.yahoo.com/quote/IREN/history/">Yahoo Finance</a> · Price returns, excluding dividends. Prices and disclosures checked daily. The original research note is dated separately.</p>
+  </section>
+  <section id="developments" hidden>
+    <h2>Material developments</h2>
+    <p class="meta">Disclosure dates · Newest first · Analysis below each reported fact</p>
+    <div id="notes"></div>
   </section>
   <section>
     <h2>What has IREN actually delivered?</h2>
     <div class="grid">
       <article><small>13 AUG 2026 · DELIVERY</small><h3>Microsoft accepted Horizon 1</h3><p>The first 50 MW of IT load was delivered under a five-year, US$9.7bn cloud services agreement. Acceptance of one deployment is not acceptance of the whole programme. Contract value is not cash received.</p><p class="meta"><a href="https://www.sec.gov/Archives/edgar/data/1878848/000114036126032638/ef20080141_ex99-1.htm">Horizon 1 announcement</a></p></article>
-      <article><small>27 AUG 2026 · CONTRACTS</small><h3>US$4bn contracted vs US$1bn operating</h3><p>IREN cited US$4bn of contracted annual recurring revenue (ARR) for 2026 capacity and US$1bn of operating ARR at the time. Both are annualised measures. Neither tells us what percentage of the entire expansion has buyers.</p><p class="meta"><a href="https://iren.com/investors/news">FY26 results</a></p></article>
+      <article><small>27 AUG 2026 · CONTRACTS</small><h3>US$4bn contracted vs US$1bn operating</h3><p>IREN cited US$4bn of contracted annualised run-rate revenue (ARR) for 2026 capacity and US$1bn of operating ARR at the time. Both are annualised measures. Neither tells us what percentage of the entire expansion has buyers.</p><p class="meta"><a href="https://iren.com/investors/news">FY26 results</a></p></article>
       <article><small>05 NOV 2026 · Q1 FY27 RESULTS</small><h3>US$200m in AI Cloud revenue</h3><p>AI Cloud revenue rose 182% from the previous quarter and represented about 88% of US$228m total revenue. IREN reported an 86% segment gross margin. That is not the cash left for shareholders after capital spending and debt service.</p><p class="meta"><a href="https://iren.gcs-web.com/static-files/8b5ff1cc-4a7c-444d-a3bf-bf5a621cf4b7">Q1 FY27 results (PDF)</a> · <a href="https://iren.com/investors/news">News archive</a></p></article>
       <article><small class="risk">27 AUG 2026 · FUNDING</small><h3>US$2.8bn in GPU financing</h3><p>IREN said the facilities covered 90% of the associated GPU capital expenditure, not 90% of the whole build. Compare repayments with customer start dates. A delay can leave financing costs running before billing begins.</p><p class="meta"><a href="https://iren.com/investors/news">FY26 results</a> · <a href="https://iren.com/investors/sec-filings">Financial filings</a></p></article>
     </div>
@@ -243,11 +248,30 @@ function stress() {
 }
 for (const id of ['rate','use']) el(id).addEventListener('input', stress);
 stress();
+function research(items) {
+    if (!Array.isArray(items)) return;
+    for (const note of items) {
+        const url = new URL(note.url);
+        if (url.protocol !== 'https:' || !['iren.com','iren.gcs-web.com','www.sec.gov'].includes(url.host)) continue;
+        const card = document.createElement('article');
+        card.style.marginTop = '14px';
+        for (const [tag, text] of [['small',note.date],['h3',note.title],['p',note.fact],
+                ['p','Why it matters: ' + note.impact],['a','Primary source ↗']]) {
+            const node = document.createElement(tag);
+            node.textContent = text;
+            if (tag === 'a') node.href = url.href;
+            card.appendChild(node);
+        }
+        el('notes').appendChild(card);
+    }
+    el('developments').hidden = !el('notes').childElementCount;
+}
 async function prices() {
+    let data;
     try {
         const response = await fetch('iren.json', {cache:'no-store'});
         if (!response.ok) throw Error();
-        const data = await response.json();
+        data = await response.json();
         const age = Date.now() - Date.parse(data.date);
         const sessions = [30,90,252];
         if (data.symbol !== 'IREN' || !Number.isFinite(age) || age < 0 || !Number.isFinite(data.close) || data.close <= 0 ||
@@ -260,7 +284,8 @@ async function prices() {
             node.title = 'Since ' + data.prior[n].date;
         }
         el('asof').textContent = (age > 7*86400000 ? 'Stale · ' : '') + 'US close ' + data.date;
-    } catch { el('asof').textContent = 'Market data unavailable'; }
+    } catch { el('asof').textContent = 'Market data unavailable'; return; }
+    research(data.updates);
 }
 prices();
 </script>
