@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IREN | Allan’s investment research</title>
+    <link rel="icon" href="favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+
+    :root {
+      --bg: #06070a;
+      --bg-soft: #0b0d12;
+      --surface: rgba(255, 255, 255, 0.045);
+      --surface-strong: rgba(255, 255, 255, 0.075);
+      --surface-hover: rgba(255, 255, 255, 0.105);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f5f7fb;
+      --muted: #a8b0c2;
+      --subtle: #697184;
+      --accent: #7c83ff;
+      --accent-2: #38d9c6;
+      --accent-3: #f7c66f;
+      --teal: #38d9c6;
+      --danger: #ff6b8a;
+      --success: #38d9c6;
+      --text-primary: #f5f7fb;
+      --text-secondary: #a8b0c2;
+      --legend-color: #38d9c6;
+      --green: #38d9c6;
+      --red: #ff6b8a;
+      --orange: #f7c66f;
+      --blue: #7c83ff;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+      --radius: 24px;
+      --max-width: 1120px;
+      --transition: 180ms ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      background:
+        radial-gradient(circle at top left, rgba(124, 131, 255, 0.18), transparent 34rem),
+        radial-gradient(circle at 85% 12%, rgba(56, 217, 198, 0.12), transparent 28rem),
+        radial-gradient(circle at 50% 100%, rgba(247, 198, 111, 0.08), transparent 36rem),
+        var(--bg);
+      overflow-x: hidden;
+      font-feature-settings: "cv01", "ss03";
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent 72%);
+      z-index: -1;
+    }
+    a { color: inherit; }
+    h1, h2, h3 {
+      color: var(--text);
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+    }
+    h1 {
+      font-size: clamp(3rem, 8vw, 6.6rem);
+      font-weight: 700;
+      margin: 0;
+    }
+    h2 { font-size: clamp(1.75rem, 4vw, 3rem); font-weight: 650; }
+    h3 { font-size: clamp(1.15rem, 3vw, 1.45rem); font-weight: 650; letter-spacing: -0.02em; }
+    p { color: var(--muted); font-size: 1.02rem; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(18px);
+      background: rgba(6, 7, 10, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav, .top-nav {
+      width: min(var(--max-width), calc(100% - 32px));
+      margin: 0 auto;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(124, 131, 255, 0.95), rgba(56, 217, 198, 0.9));
+      color: #05060a;
+      box-shadow: 0 14px 38px rgba(124, 131, 255, 0.24);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-links a, .top-nav a, .nav > a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 600;
+      padding: 9px 13px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      transition: color var(--transition), background var(--transition), border-color var(--transition), transform var(--transition);
+    }
+    .nav-links a:hover, .nav-links a:focus-visible,
+    .top-nav a:hover, .top-nav a:focus-visible,
+    .nav > a:hover, .nav > a:focus-visible {
+      color: var(--text);
+      background: var(--surface);
+      border-color: var(--border);
+      outline: none;
+    }
+
+    .nav-links [aria-current] { color:var(--teal);border-color:var(--border) }
+    main { width:min(1080px,92%);margin:3rem auto; }
+    main a {color:var(--teal);text-underline-offset:4px}
+    section {margin:2.4rem 0;scroll-margin-top:130px}
+    .grid,.metrics {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .metrics {grid-template-columns:repeat(4,minmax(0,1fr));margin:1.2rem 0}
+    article,.panel {padding:clamp(16px,2vw,26px);background:var(--surface);border:1px solid var(--border);border-radius:20px}
+    .kicker,small,dt {font:500 .82rem/1.6 'JetBrains Mono',monospace;color:var(--teal)}
+    dt {color:var(--muted)} dd,output {display:block;font-weight:700;font-size:clamp(1.45rem,3vw,2rem);letter-spacing:-.04em}
+    h1 {font-size:clamp(2.3rem,6vw,4.6rem);max-width:880px;margin:14px 0 20px}
+    h2 {font-size:clamp(1.5rem,3vw,2rem);margin-bottom:18px}
+    h3 {font-size:1.14rem;line-height:1.4;margin:6px 0 10px}
+    .lead {max-width:880px;font-size:1.16rem} strong {color:var(--text)}
+    .meta {font-size:.85rem;margin-top:12px} .risk {color:var(--orange)}
+    .panel {background:linear-gradient(120deg,rgba(56,217,198,.08),rgba(124,131,255,.07))}
+    .panel p+p,li+li {margin-top:.75rem} ul {padding-left:1.2rem;color:var(--muted)}
+    input {width:100%;accent-color:var(--teal)} label {display:block;margin-top:12px} label b {float:right;color:var(--teal)}
+    @media(max-width:850px){.site-header{position:static}.nav{padding:14px 0;gap:12px}.nav-links{justify-content:flex-start;gap:2px}.nav-links a{padding:6px 9px}.metrics{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}main{margin-top:1.6rem}}
+    </style>
+</head>
+<body>
+<header class="site-header">
+        <nav class="nav" aria-label="Site navigation">
+          <a class="brand" href="index.html" aria-label="Allan home"><span class="brand-mark" aria-hidden="true">AM</span><span>Allan</span></a>
+          <div class="nav-links">
+            <a href="index.html">Home</a><a href="chiara.html">Chiara</a><a href="cooper.html">Cooper</a><a href="btc.html">BTC</a><a href="btci.html">BTCI</a><a href="etf.html">ETFs</a><a href="gold.html">Gold</a><a href="super.html">Super</a><a href="cgt.html">CGT</a><a href="dashboard.html">Dashboard</a><a href="iren.html" aria-current="page">IREN</a>
+          </div>
+        </nav>
+    </header>
+<main>
+  <div class="kicker">NASDAQ: IREN &nbsp; / &nbsp; RESEARCH NOTE &nbsp; / &nbsp; 14 DEC 2026</div>
+  <h1>IREN: can the GPUs pay for themselves?</h1>
+  <p class="lead">IREN controls grid connections, operates data centres and buys GPUs. That gives it more ways to earn revenue, but filling every rack is only half the test. The price customers pay must also cover financing and the next hardware upgrade.</p>
+  <section aria-label="Market snapshot">
+    <dl class="metrics">
+      <div class="panel"><dt>Close · USD</dt><dd id="price">—</dd></div>
+      <div class="panel"><dt>30 sessions</dt><dd id="p30">—</dd></div>
+      <div class="panel"><dt>90 sessions</dt><dd id="p90">—</dd></div>
+      <div class="panel"><dt>252 sessions</dt><dd id="p252">—</dd></div>
+    </dl>
+    <p class="meta"><span id="asof">Loading market data…</span> · <a href="https://finance.yahoo.com/quote/IREN/history/">Yahoo Finance</a> · Price returns, excluding dividends. Prices checked daily; research reviewed separately.</p>
+  </section>
+  <section>
+    <h2>What has IREN actually delivered?</h2>
+    <div class="grid">
+      <article><small>13 AUG 2026 · DELIVERY</small><h3>Microsoft accepted Horizon 1</h3><p>The first 50 MW of IT load was delivered under a five-year, US$9.7bn cloud services agreement. Acceptance of one deployment is not acceptance of the whole programme. Contract value is not cash received.</p><p class="meta"><a href="https://www.sec.gov/Archives/edgar/data/1878848/000114036126032638/ef20080141_ex99-1.htm">Horizon 1 announcement</a></p></article>
+      <article><small>27 AUG 2026 · CONTRACTS</small><h3>US$4bn contracted vs US$1bn operating</h3><p>IREN cited US$4bn of contracted annual recurring revenue (ARR) for 2026 capacity and US$1bn of operating ARR at the time. Both are annualised measures. Neither tells us what percentage of the entire expansion has buyers.</p><p class="meta"><a href="https://iren.com/investors/news">FY26 results</a></p></article>
+      <article><small>05 NOV 2026 · Q1 FY27 RESULTS</small><h3>US$200m in AI Cloud revenue</h3><p>AI Cloud revenue rose 182% from the previous quarter and represented about 88% of US$228m total revenue. IREN reported an 86% segment gross margin. That is not the cash left for shareholders after capital spending and debt service.</p><p class="meta"><a href="https://iren.gcs-web.com/static-files/8b5ff1cc-4a7c-444d-a3bf-bf5a621cf4b7">Q1 FY27 results (PDF)</a> · <a href="https://iren.com/investors/news">News archive</a></p></article>
+      <article><small class="risk">27 AUG 2026 · FUNDING</small><h3>US$2.8bn in GPU financing</h3><p>IREN said the facilities covered 90% of the associated GPU capital expenditure, not 90% of the whole build. Compare repayments with customer start dates. A delay can leave financing costs running before billing begins.</p><p class="meta"><a href="https://iren.com/investors/news">FY26 results</a> · <a href="https://iren.com/investors/sec-filings">Financial filings</a></p></article>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>Who carries the risk of idle GPUs?</h2>
+    <p><strong>Reserved capacity.</strong> If a customer commits to a minimum payment after acceptance, low usage can become the customer’s problem. IREN still has to deliver on time, meet uptime requirements and collect payment. Check termination rights, service credits and customer concentration.</p>
+    <p><strong>Usage-based cloud.</strong> If IREN bills only for hours consumed, it bears both empty hours and falling rates. Cheaper open models could increase total usage while reducing what customers will pay for each hour.</p>
+    <p><strong>Uncontracted expansion.</strong> Secured power is not an order. Track grid connection, energisation, completed data halls, installed GPUs, signed customers and customer acceptance separately. Gross site power and usable IT load are different measures.</p>
+    <p class="meta">These are possible payment structures, not assumptions about undisclosed Microsoft terms. The share of the full pipeline covered by enforceable minimum payments is not established here.</p>
+  </section>
+  <section>
+    <h2>Stress test: a full fleet can still earn less</h2>
+    <div class="grid">
+      <article><small>ILLUSTRATION · NOT IREN GUIDANCE</small>
+        <label for="rate">Rate per GPU-hour <b id="rateText"></b></label><input type="range" id="rate" min="0" max="8" step="0.25" value="2">
+        <label for="use">Billable utilisation <b id="useText"></b></label><input type="range" id="use" min="0" max="100" step="5" value="100">
+      </article>
+      <article><small>ANNUAL REVENUE PER GPU</small><output id="annual" for="rate use"></output><p id="comparison"></p><p class="meta">Hourly rate × 8,760 hours × billable share. No minimum commitment, costs or downtime beyond the slider assumption. This measures revenue, not profit.</p></article>
+    </div>
+  </section>
+  <section>
+    <h2>What would change the investment case?</h2>
+    <div class="grid">
+      <article><small>UPSIDE</small><h3>Power and sites outlast the chips</h3><p>Grid-connected sites could support multiple hardware generations. Long contracts, customer prepayments and on-time delivery could help recover GPU costs before replacement. Leasing powered space instead could shift hardware risk to tenants, subject to retrofit costs and demand.</p></article>
+      <article><small class="risk">DOWNSIDE</small><h3>Hardware ages faster than debt</h3><p>New accelerators can push down renewal rates while original loans remain. Delays, concentrated customers or a funding squeeze could force equity issuance. Bitcoin mining is not a guaranteed fallback: it requires different equipment and depends on power costs, mining difficulty and BTC prices.</p></article>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>Quarterly checklist</h2>
+    <ul>
+      <li><strong>Demand:</strong> Compare contracted and accepted MW with construction on the same IT-load basis. What share of ordered GPUs has committed buyers?</li>
+      <li><strong>Execution:</strong> Reconcile contracted ARR with operating ARR, quarterly revenue and collections. Check which start dates slipped.</li>
+      <li><strong>Concentration:</strong> Track the largest customers, minimum payments, renewal dates and what happens if one cancels.</li>
+      <li><strong>Funding:</strong> Separate unrestricted cash from project funds. Compare remaining construction costs with committed financing and prepayments. Check parent guarantees and maturities.</li>
+      <li><strong>Shareholder return:</strong> Track operating cash flow less capital expenditure, diluted share count and return on invested capital. Estimate recurring GPU replacement costs separately from expansion without deducting the same spend twice.</li>
+    </ul>
+  </section>
+  <p class="meta">Research only, not financial advice. Figures in US dollars. <a href="https://iren.com/investors/sec-filings">IREN filings</a> · <a href="https://www.sec.gov/edgar/browse/?CIK=1878848">SEC EDGAR</a> · <a href="dashboard.html">Back to dashboard</a></p>
+</main>
+<script>
+const el = id => document.getElementById(id);
+function stress() {
+    const rate = Number(el('rate').value), use = Number(el('use').value);
+    const revenue = rate * 8760 * use / 100;
+    el('rateText').textContent = '$' + rate.toFixed(2);
+    el('useText').textContent = use + '%';
+    el('annual').textContent = 'US$' + Math.round(revenue).toLocaleString('en-US');
+    el('comparison').textContent = (revenue / (4 * 8760) * 100).toFixed(1) + '% of revenue at $4/hour and full utilisation.';
+}
+for (const id of ['rate','use']) el(id).addEventListener('input', stress);
+stress();
+async function prices() {
+    try {
+        const response = await fetch('iren.json', {cache:'no-store'});
+        if (!response.ok) throw Error();
+        const data = await response.json();
+        const age = Date.now() - Date.parse(data.date);
+        const sessions = [30,90,252];
+        if (data.symbol !== 'IREN' || !Number.isFinite(age) || age < 0 || !Number.isFinite(data.close) || data.close <= 0 ||
+            !sessions.every(n => Number.isFinite(data.prior[n].change))) throw Error();
+        el('price').textContent = '$' + data.close.toFixed(2);
+        for (const n of sessions) {
+            const change = data.prior[n].change, node = el('p'+n);
+            node.textContent = (change > 0 ? '+' : '') + change.toFixed(1) + '%';
+            node.style.color = change < 0 ? 'var(--red)' : 'var(--teal)';
+            node.title = 'Since ' + data.prior[n].date;
+        }
+        el('asof').textContent = (age > 7*86400000 ? 'Stale · ' : '') + 'US close ' + data.date;
+    } catch { el('asof').textContent = 'Market data unavailable'; }
+}
+prices();
+</script>
+</body>
+</html>
