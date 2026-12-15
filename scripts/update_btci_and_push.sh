@@ -31,12 +31,10 @@ git pull --ff-only
 # successful run so this records cron completion as well as market updates.
 git add data/btci.json
 
-if git diff --cached --quiet; then
+if git diff --cached --quiet -- data/btci.json; then
   echo "$(date -Is) no BTCI/BITO data changes to commit"
 else
-  git config user.name "btci-bot"
-  git config user.email "btci-bot@users.noreply.github.com"
-  git commit -m "Update BTCI/BITO performance data"
+  git -c user.name=btci-bot -c user.email=btci-bot@users.noreply.github.com commit --only -m "Update BTCI/BITO performance data and shares history" -- data/btci.json
   git push
   echo "$(date -Is) pushed BTCI/BITO performance data update"
 fi

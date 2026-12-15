@@ -373,6 +373,26 @@ def parse_shares(page: str) -> int:
     return int(match.group(1).replace(',', ''))
 
 
+def fund_date(page):
+    text = html.unescape(re.sub(r'<[^>]+>', ' ', page))
+    match = re.search(r'Fund\s+Details\s+As\s+of:\s*(\d{2}/\d{2}/\d{4})', text, re.I)
+    if match:
+        try:
+            return datetime.strptime(match[1], '%m/%d/%Y').date().isoformat()
+        except ValueError:
+            pass
+    return None
+
+
+def merge_shares(history, record):
+    by_date = {item['date']: item for item in history}
+    stamp, count = record.get('as_of'), record.get('shares_outstanding')
+    if (stamp and '2024-10-16' <= stamp <= datetime.now(timezone.utc).date().isoformat()
+            and type(count) is int and count > 0):
+        by_date[stamp] = dict(date=stamp, shares=count, source='NEOS')
+    return [by_date[key] for key in sorted(by_date)]
+
+
 def download_aum() -> dict[str, Any]:
     """Failures remain unavailable without preventing price-data updates."""
     result = {}
@@ -388,6 +408,7 @@ def download_aum() -> dict[str, Any]:
             fields = {'usd': parse_net_assets}
             if prefix == 'btci':
                 fields['shares_outstanding'] = parse_shares
+                result[prefix]['as_of'] = fund_date(page)
             for field, parser in fields.items():
                 try:
                     result[prefix][field] = parser(page)
@@ -407,9 +428,21 @@ def main() -> None:
     btcusd_df = download_btcusd_history()
     payload = compute_payload(etf_data, btcusd_df)
     payload['aum'] = download_aum()
+    # The committed snapshot is the archive. Never silently reset it on a read failure.
+    previous = json.loads(OUTPUT_PATH.read_text()) if OUTPUT_PATH.exists() else {}
+    history = merge_shares(previous.get('shares_history', []), payload['aum']['btci'])
+    prices = {row['date'].isoformat(): row.get('btci_raw_close')
+              for _, row in etf_data['btci'][0].iterrows()}
+    for item in history:
+        price = prices.get(item['date'])
+        if pd.notna(price) and price > 0:
+            item['price'] = round(float(price), 4)
+    payload['shares_history'] = history
 
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    tmp = OUTPUT_PATH.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(payload, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    tmp.replace(OUTPUT_PATH)
 
     print(
         f"Wrote {OUTPUT_PATH} with {len(payload['series'])} aligned daily bars "

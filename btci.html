@@ -312,6 +312,12 @@
       .section-heading { align-items: flex-start; flex-direction: column; }
       .etf-flows { grid-template-columns: 1fr; }
     }
+    #sharesChart { height:330px; width:100%; min-width:0; }
+    #sharesRanges { display:flex; flex-wrap:wrap; gap:6px; margin:14px 0; }
+    #sharesRanges button { background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:18px; padding:8px 14px; cursor:pointer; }
+    #sharesRanges button[aria-pressed=true] { background:var(--teal); color:#06070a; }
+    #sharesStats { display:flex; flex-wrap:wrap; gap:8px 22px; margin:12px 0; font-size:.9rem; }
+    #sharesHover { font-variant-numeric:tabular-nums; font-size:.9rem; margin:8px 0; }
   </style>
 </head>
 <body>
@@ -363,6 +369,17 @@
         <span style="--legend-color: var(--accent-3)">BTCI minus BTC/USD</span>
         <span style="--legend-color: #c084fc">BITO minus BTC/USD</span>
       </div>
+    </section>
+
+    <section class="card section-card" aria-labelledby="sharesHeading">
+      <h2 id="sharesHeading">BTCI shares outstanding</h2>
+      <p id="sharesLatest">Loading share history…</p>
+      <div id="sharesStats"></div>
+      <div id="sharesRanges" role="group" aria-label="Share history period"></div>
+      <div class="legend"><span style="--legend-color:var(--teal)">Shares (left)</span><span style="--legend-color:#ff8a3d">Market close · USD (right)</span></div>
+      <p id="sharesHover"></p>
+      <div id="sharesChart" role="img" aria-label="BTCI shares outstanding and closing market price by date"></div>
+      <p class="note">History from <a href="https://companiesmarketcap.com/neos-bitcoin-high-income-etf/shares-outstanding/">CompaniesMarketCap</a> through 11 Dec 2026, then <a href="https://neosfunds.com/btci/">NEOS</a> by fund reporting date. <a href="https://finance.yahoo.com/quote/BTCI/history/">Yahoo Close</a> excludes distribution reinvestment and is not NAV. Changes use the last observation on or before each calendar cutoff. Counts are as reported, not adjusted for splits or a measure of dollar flows.</p>
     </section>
 
     <section class="card section-card">
@@ -505,6 +522,62 @@
         ? shares.toLocaleString('en-US') : 'Unavailable';
     }
 
+    function renderShares(rows) {
+      const latest = document.getElementById('sharesLatest');
+      if (!rows || !rows.length) { latest.textContent = 'No dated share counts available.'; return; }
+      const last = rows[rows.length - 1];
+      const fmt = n => n.toLocaleString('en-US');
+      const change = n => formatPct((last.shares / n - 1) * 100);
+      const peak = rows.reduce((a,b) => a.shares >= b.shares ? a : b);
+      latest.textContent = `${fmt(last.shares)} shares · ${last.date} · ${last.source}`;
+      const stats = document.getElementById('sharesStats');
+      function stat(text) {
+        const tag = document.createElement('span'); tag.textContent = text; stats.appendChild(tag);
+      }
+      for (const days of [7,30,90]) {
+        const cutoff = Date.parse(last.date) - days * 86400000;
+        const prior = rows.filter(r => Date.parse(r.date) <= cutoff).pop();
+        if (prior) stat(`${days}D ${change(prior.shares)}`);
+      }
+      stat(`Series peak ${fmt(peak.shares)} · ${peak.date}`);
+      stat(`From peak ${change(peak.shares)}`);
+      const box = document.getElementById('sharesChart');
+      const chart = LightweightCharts.createChart(box, {
+        width:box.clientWidth,height:box.clientHeight,
+        layout:{background:{color:'#0b0d12'},textColor:'#c8cfde'},
+        grid:{vertLines:{visible:false},horzLines:{color:'#ffffff12'}},
+        leftPriceScale:{visible:true},timeScale:{minBarSpacing:0.15},
+        crosshair:{mode:LightweightCharts.CrosshairMode.Normal}
+      });
+      const shares = chart.addLineSeries({priceScaleId:'left',color:'#38d9c6',lineWidth:3,
+        priceLineVisible:false,lastValueVisible:false,priceFormat:{type:'custom',minMove:1,formatter:v=>(v/1e6).toFixed(2)+'M'}});
+      const price = chart.addLineSeries({priceScaleId:'right',color:'#ff8a3d',lineWidth:2,
+        priceLineVisible:false,lastValueVisible:false,priceFormat:{type:'custom',minMove:0.01,formatter:v=>'$'+v.toFixed(2)}});
+      function show(row) {
+        document.getElementById('sharesHover').textContent = `${row.date} · ${fmt(row.shares)} shares` +
+          (row.price ? ` · $${row.price.toFixed(2)}` : '');
+      }
+      chart.subscribeCrosshairMove(p => show(rows.find(r => r.date === p.time) || last));
+      const ranges = document.getElementById('sharesRanges');
+      for (const months of [1,3,6,12,0]) {
+        const button = document.createElement('button');
+        button.textContent = months === 12 ? '1Y' : months ? months+'M' : 'All';
+        button.onclick = () => {
+          for (const other of ranges.children) other.setAttribute('aria-pressed', String(other === button));
+          const start = new Date(last.date), day = start.getUTCDate();
+          start.setUTCMonth(start.getUTCMonth()-months,1);
+          start.setUTCDate(Math.min(day,new Date(Date.UTC(start.getUTCFullYear(),start.getUTCMonth()+1,0)).getUTCDate()));
+          const visible = months ? rows.filter(r => Date.parse(r.date) >= start.getTime()) : rows;
+          shares.setData(visible.map(r => ({time:r.date,value:r.shares})));
+          price.setData(visible.map(r => r.price ? {time:r.date,value:r.price} : {time:r.date}));
+          chart.timeScale().fitContent(); show(last);
+        };
+        ranges.appendChild(button);
+        if (!months) button.click();
+      }
+      window.addEventListener('resize', () => {chart.resize(box.clientWidth,box.clientHeight);chart.timeScale().fitContent();});
+    }
+
     function renderChart(data) {
       const chartContainer = document.getElementById('chart');
       const chart = LightweightCharts.createChart(chartContainer, {
@@ -618,6 +691,8 @@
         renderChart(data);
         renderDistributionTable(data);
         renderTable(data);
+        try { renderShares(data.shares_history); }
+        catch (error) { console.error(error); document.getElementById('sharesLatest').textContent = 'Share chart unavailable.'; }
       })
       .catch(error => {
         console.error(error);

@@ -17,6 +17,20 @@ class AumTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 m.parse_shares(text)
 
+    def test_history(self):
+        old = [{'date': '2026-12-11', 'shares': 42730000, 'source': 'CompaniesMarketCap'}]
+        self.assertEqual(m.merge_shares(old, {}), old)
+        record = dict(as_of='2026-12-14', shares_outstanding=42730000)
+        saved = m.merge_shares(old, record)
+        self.assertEqual(len(saved), 2)
+        self.assertEqual(m.merge_shares(saved, record), saved)
+        self.assertEqual(m.merge_shares(saved, dict(record, shares_outstanding=0)), saved)
+        self.assertEqual(m.merge_shares(saved, dict(record, as_of='2099-12-31')), saved)
+        corrected = m.merge_shares(saved, dict(record, shares_outstanding=43000000))
+        self.assertEqual(corrected[-1]['shares'], 43000000)
+        self.assertEqual(m.fund_date('Fund Details As of: 12/14/2026'), '2026-12-14')
+        self.assertIsNone(m.fund_date('As of: 12/14/2026'))
+
     def test_missing_is_not_zero(self):
         with self.assertRaises(ValueError):
             m.parse_net_assets('<p>No fund data</p>')
