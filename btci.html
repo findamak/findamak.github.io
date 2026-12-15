@@ -342,6 +342,7 @@
         <div class="summary-item"><span class="label"><a href="https://neosfunds.com/btci/" title="Assets under management: issuer-reported net assets">BTCI AUM (USD)</a></span><span class="value" id="btciAum">--</span></div>
         <div class="summary-item"><span class="label"><a href="https://www.proshares.com/our-etfs/strategic/bito" title="Assets under management: issuer-reported net assets">BITO AUM (USD)</a></span><span class="value" id="bitoAum">--</span></div>
         <div class="summary-item"><span class="label">Last updated</span><span class="value" id="lastUpdated">--</span></div>
+        <div class="summary-item"><span class="label"><a href="https://neosfunds.com/btci/" target="_blank" rel="noopener noreferrer">BTCI shares outstanding</a></span><span class="value" id="btciShares">--</span></div>
       </aside>
     </div>
   </header>
@@ -499,6 +500,9 @@
           : 'Issuer net assets unavailable';
       });
       document.getElementById('lastUpdated').textContent = formatUpdated(data.updated_at);
+      const shares = data.aum && data.aum.btci && data.aum.btci.shares_outstanding;
+      document.getElementById('btciShares').textContent = Number.isSafeInteger(shares) && shares > 0
+        ? shares.toLocaleString('en-US') : 'Unavailable';
     }
 
     function renderChart(data) {

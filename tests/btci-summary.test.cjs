@@ -16,4 +16,7 @@ assert.equal(elements.bitoAum.textContent, '$1,161,052,307');
 context.renderSummary({...data, aum: undefined});
 assert.equal(elements.btciAum.textContent, 'Unavailable');
 assert.equal(elements.bitoAum.textContent, 'Unavailable');
-console.log('AUM summary rendering and missing-data tests passed');
+assert.equal(elements.btciShares.textContent, 'Unavailable');
+context.renderSummary({...data, aum: {btci: {shares_outstanding: 42730000}}});
+assert.equal(elements.btciShares.textContent, '42,730,000');
+console.log('AUM and shares outstanding rendering and missing-data tests passed');

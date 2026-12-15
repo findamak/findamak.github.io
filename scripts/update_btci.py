@@ -365,6 +365,14 @@ def parse_net_assets(page: str) -> int:
     return value
 
 
+def parse_shares(page: str) -> int:
+    text = html.unescape(re.sub(r'<[^>]+>', ' ', page))
+    match = re.search(r'Shares\s+Outstanding\s+([1-9]\d{0,2}(?:,\d{3})+|[1-9]\d*)(?=\s|$)', text, re.I)
+    if not match:
+        raise ValueError('Missing or invalid Shares Outstanding')
+    return int(match.group(1).replace(',', ''))
+
+
 def download_aum() -> dict[str, Any]:
     """Failures remain unavailable without preventing price-data updates."""
     result = {}
@@ -375,9 +383,16 @@ def download_aum() -> dict[str, Any]:
                 ['curl', '-fsSL', '--max-time', '30', url],
                 check=True, capture_output=True, text=True, timeout=35,
             ).stdout
-            value = parse_net_assets(page)
-            result[prefix] = {'usd': value, 'source': url,
+            result[prefix] = {'usd': None, 'source': url,
                               'retrieved_at': datetime.now(timezone.utc).isoformat()}
+            fields = {'usd': parse_net_assets}
+            if prefix == 'btci':
+                fields['shares_outstanding'] = parse_shares
+            for field, parser in fields.items():
+                try:
+                    result[prefix][field] = parser(page)
+                except ValueError as exc:
+                    print(f'Warning: {prefix} {field} unavailable: {exc}', file=sys.stderr)
         except Exception as exc:
             print(f'Warning: {prefix} AUM unavailable: {exc}', file=sys.stderr)
             result[prefix] = {'usd': None, 'source': url, 'retrieved_at': None}
