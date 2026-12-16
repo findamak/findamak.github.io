@@ -24,43 +24,43 @@
     {
       "symbol": "IBTC.XA",
       "name": "Monochrome Bitcoin ETF",
-      "price": 6.86,
-      "change": -0.72,
+      "price": 6.89,
+      "change": -0.29,
       "type": "stock"
     },
     {
       "symbol": "VBTC.AX",
       "name": "Vaneck Bitcoin ETF",
-      "price": 13.87,
-      "change": -0.86,
+      "price": 13.86,
+      "change": -0.93,
       "type": "stock"
     },
     {
       "symbol": "VAS.AX",
       "name": "Vanguard Australian Shares Index ETF",
-      "price": 108.14,
-      "change": -1.31,
+      "price": 108.08,
+      "change": -1.36,
       "type": "stock"
     },
     {
       "symbol": "VEU.AX",
       "name": "Vanguard FTSE All-world ex-US ETF",
-      "price": 116.11,
-      "change": -0.99,
+      "price": 116.0,
+      "change": -1.08,
       "type": "stock"
     },
     {
       "symbol": "IVV.AX",
       "name": "iShares S&P 500 ETF",
-      "price": 71.3,
-      "change": -2.06,
+      "price": 71.24,
+      "change": -2.14,
       "type": "stock"
     },
     {
       "symbol": "NDQ.AX",
       "name": "BetaShares NASDAQ 100 ETF",
-      "price": 58.02,
-      "change": -1.64,
+      "price": 57.92,
+      "change": -1.81,
       "type": "stock"
     },
     {
@@ -108,29 +108,29 @@
     {
       "symbol": "GOLD",
       "name": "Gold/oz",
-      "price": 3708.1001,
-      "change": 0.5,
+      "price": 3709.5,
+      "change": 0.54,
       "type": "commodity"
     },
     {
       "symbol": "SILVER",
       "name": "Silver/oz",
-      "price": 42.57,
-      "change": 2.01,
+      "price": 42.58,
+      "change": 2.04,
       "type": "commodity"
     },
     {
       "symbol": "BZ",
       "name": "Brent Crude",
-      "price": 81.69,
-      "change": -3.64,
+      "price": 81.68,
+      "change": -3.66,
       "type": "commodity"
     },
     {
       "symbol": "CL",
       "name": "WTI Crude",
-      "price": 75.83,
-      "change": -2.18,
+      "price": 75.88,
+      "change": -2.12,
       "type": "commodity"
     },
     {
@@ -141,5 +141,5 @@
       "type": "forex"
     }
   ],
-  "lastUpdated": "2026-12-16T11:25:12.781746"
+  "lastUpdated": "2026-12-16T11:30:12.824224"
 }
