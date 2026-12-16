@@ -25,42 +25,42 @@
       "symbol": "IBTC.XA",
       "name": "Monochrome Bitcoin ETF",
       "price": 6.99,
-      "change": 1.16,
+      "change": 0,
       "type": "stock"
     },
     {
       "symbol": "VBTC.AX",
       "name": "Vaneck Bitcoin ETF",
       "price": 14.11,
-      "change": 0.86,
+      "change": 0,
       "type": "stock"
     },
     {
       "symbol": "VAS.AX",
       "name": "Vanguard Australian Shares Index ETF",
       "price": 108.25,
-      "change": -1.2,
+      "change": 0,
       "type": "stock"
     },
     {
       "symbol": "VEU.AX",
       "name": "Vanguard FTSE All-world ex-US ETF",
       "price": 117.17,
-      "change": -0.09,
+      "change": 0,
       "type": "stock"
     },
     {
       "symbol": "IVV.AX",
       "name": "iShares S&P 500 ETF",
       "price": 71.95,
-      "change": -1.17,
+      "change": 0,
       "type": "stock"
     },
     {
       "symbol": "NDQ.AX",
       "name": "BetaShares NASDAQ 100 ETF",
       "price": 58.88,
-      "change": -0.19,
+      "change": 0,
       "type": "stock"
     },
     {
@@ -136,10 +136,10 @@
     {
       "symbol": "USDAUD",
       "name": "USD/AUD",
-      "price": 1.5646,
-      "change": 0.97,
+      "price": 1.5656,
+      "change": 1.03,
       "type": "forex"
     }
   ],
-  "lastUpdated": "2026-12-17T09:55:14.510300"
+  "lastUpdated": "2026-12-17T10:00:13.413266"
 }
