@@ -59,6 +59,11 @@
     .risk-pill { display: inline-flex; margin-left: 8px; padding: 4px 9px; border: 1px solid rgba(255, 107, 138, 0.32); border-radius: 999px; color: #fecdd3; background: rgba(255, 107, 138, 0.10); font-size: 0.78rem; letter-spacing: 0.02em; vertical-align: middle; }
     .note { margin-top: 16px; font-size: 0.94rem; } footer { padding: 30px 0 46px; color: var(--muted); font-size: 0.9rem; text-align: center; }
     @media (max-width: 820px) { .nav { align-items: flex-start; flex-direction: column; padding: 14px 0; } .hero { grid-template-columns: 1fr; } .section-heading { align-items: flex-start; flex-direction: column; } }
+    #semi-soxx .mix-columns { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr)); gap:24px; margin:24px 0; }
+    #semi-soxx .mix-columns p { margin-top:10px; }
+    #semi-soxx .exposure > :not(:first-child) { text-align:right; }
+    #semi-soxx .exposure > :last-child { color:var(--accent-2); font-weight:700; }
+    @media(max-width:540px) { #semi-soxx .exposure > * { padding:10px 4px; font-size:.76rem; white-space:normal; letter-spacing:0; } }
   </style>
 </head>
 <body>
@@ -279,6 +284,35 @@
       </div>
     </section>
     <p class="note" id="etf-refresh-status">12/12 ETFs verified; 23 numeric metrics + IBTC distribution policy. Last successful refresh: 2026-12-16T02:02:05+00:00. Last attempt: 2026-12-16T02:02:05+00:00. Refresh time is not the issuer valuation date; source dates and yield definitions appear beside each figure. Performance periods and currencies differ; figures are not directly comparable. AUM and inception-date columns are not refreshed by this job.</p>
+    <section class="section-card" id="semi-soxx" aria-labelledby="mix-title" style="scroll-margin-top: 10rem">
+      <div class="eyebrow">Semiconductors · 15–16 December 2026</div>
+      <h2 id="mix-title">SEMI + SOXX: a 50/50 split</h2>
+      <p class="subtitle">Splitting the semiconductor allocation equally between ASX-listed SEMI and US-listed SOXX reduces exposure to SEMI’s biggest names. The five largest companies account for <strong class="positive">43.41%</strong> of the mix, compared with 50.71% for SEMI alone and 39.06% for SOXX alone. Both funds still depend on the same industry.</p>
+      <div class="section-heading" style="margin-top: 26px"><h3>Selected holdings</h3><span class="label">Share of the semiconductor allocation</span></div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Company weights in each fund and the equal split">
+        <table style="min-width: 0; font-variant-numeric: tabular-nums">
+          <thead><tr class="exposure"><th scope="col">Company</th><th scope="col">SEMI</th><th scope="col">SOXX</th><th scope="col">50/50</th></tr></thead>
+          <tbody>
+            <tr class="exposure"><td>Broadcom</td><td>13.82%</td><td>9.93%</td><td>11.88%</td></tr>
+            <tr class="exposure"><td>Micron</td><td>10.15%</td><td>8.15%</td><td>9.15%</td></tr>
+            <tr class="exposure"><td>AMD</td><td>8.24%</td><td>9.28%</td><td>8.76%</td></tr>
+            <tr class="exposure"><td>TSMC</td><td>11.04%</td><td>3.07%</td><td>7.06%</td></tr>
+            <tr class="exposure"><td>NVIDIA</td><td>7.46%</td><td>5.67%</td><td>6.57%</td></tr>
+            <tr class="exposure"><td>Intel</td><td>2.85%</td><td>6.03%</td><td>4.44%</td></tr>
+            <tr class="exposure"><td>Texas Instruments</td><td>2.88%</td><td>5.22%</td><td>4.05%</td></tr>
+            <tr class="exposure"><td>Analog Devices</td><td>1.91%</td><td>4.69%</td><td>3.30%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Each blended weight is the average of the two fund weights. Totals use unrounded averages. For example, Broadcom accounts for (13.82% + 9.93%) ÷ 2 = 11.875%, shown as 11.88%.</p>
+      <div class="mix-columns">
+        <div><h3>AI infrastructure and memory</h3><p>Both funds hold Broadcom, AMD and NVIDIA. SEMI adds more exposure to TSMC’s chip manufacturing and to memory suppliers Samsung Electronics and SK Hynix. That could benefit the mix as AI computing grows, but memory prices can swing sharply.</p></div>
+        <div><h3>Robotics and industrial automation</h3><p>SOXX gives more weight to Texas Instruments and Analog Devices. Together they rise from 4.79% in SEMI to 7.35% in the mix. Their chips help machines process sensor signals and control power, so the investment case extends beyond data centres.</p></div>
+        <div><h3>Fees on A$100,000</h3><p>At A$50,000 per fund, SEMI’s 0.45% fee costs about A$225 a year and SOXX’s 0.33% costs A$165. That’s <strong class="positive">0.39% or A$390 a year</strong> at a constant balance, before brokerage, currency conversion and tax.</p></div>
+        <div><h3>What the split cannot fix</h3><p>Both funds can fall together if chip supply outpaces demand, AI spending slows or trade disruptions hit Taiwan. Trading SEMI in AUD does not remove currency risk. SOXX also requires managing a US holding. An annual review can use new contributions to restore equal weights.</p></div>
+      </div>
+      <p class="note">Illustrative snapshot, separate from the daily ETF refresh. Sources: <a class="source-link" href="https://www.globalxetfs.com.au/funds/semi/">Global X SEMI (16 Dec)</a> · <a class="source-link" href="https://stockanalysis.com/etf/soxx/holdings/">SOXX holdings (15 Dec)</a> · <a class="source-link" href="https://www.ishares.com/us/products/239705/ishares-phlx-semiconductor-etf">iShares SOXX fees</a>. Holdings change over time.</p>
+    </section>
   </main>
   <footer>Performance: issuer annualised since-inception figures, with distributions reinvested where applicable. Yields: issuer trailing distribution yields or calculated trailing dividends/cash distributions divided by issuer NAV; not since-inception averages. IBTC: N/A reflects its PDS distribution policy, not a measured zero yield. AUM and inception-date columns are retained reference data and are not refreshed daily.</footer>
 </body>
