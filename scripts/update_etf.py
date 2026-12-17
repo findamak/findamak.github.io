@@ -60,7 +60,51 @@ def parse_ibtc_policy(text, url):
     return dict(value=None, as_of=source_date(stamp), basis='No ordinary income distributions expected; PDS policy, not measured trailing yield', source=url, policy=True)
 
 
+CHIP_SOURCES = {
+    'SEMI': 'https://www.globalxetfs.com.au/funds/semi/',
+    'SMHG': 'https://www.vaneck.com.au/library/vaneck-etfs/smhg-fact-sheet.pdf',
+    'SMH': 'https://www.vaneck.com/us/en/investments/semiconductor-etf-smh-fact-sheet.pdf',
+    'SOXX': 'https://www.ishares.com/us/products/239705/ishares-phlx-semiconductor-etf',
+}
+
+
+def parse_chip(ticker, text, url):
+    text = ' '.join(text.split())
+    if ticker == 'SEMI':
+        match(r'\bSEMI\b', text)
+        p = match(r'Returns \(%\) Data as of (\d+ \w+ \d{4}) YTD .{1,90}?Since Inception p\.a\. Total Return \(Fund\) (?:[-\d.]+ ){7}([-\d.]+) Total Return \(Benchmark\)', text)
+        y = match(r'Distributions Data as of (\d+ \w+ \d{4}) 12-Month Yield ([\d.]+)%', text)
+        return metric(p[2], p[1], 'Fund total return p.a. (AUD)', url), metric(y[2], y[1], '12-month yield', url)
+    if ticker == 'SOXX':
+        match(r'\bSOXX\b', text)
+        p = match(r'Average Annual Cumulative Calendar Year As of Dates (\w+ \d+, \d{4}) .{1,90}?Total Return \(%\) Market Price .{1,140}?1y 3y 5y 10y Incept\. (?:[-\d.]+ ){4}([-\d.]+) ', text)
+        y = match(r'12m Trailing Yield as of (\w+ \d+, \d{4}) ([\d.]+)%', text)
+        return metric(p[2], p[1], 'NAV total return p.a. (USD)', url), metric(y[2], y[1], '12-month trailing yield', url)
+    if ticker == 'SMH':
+        p = match(r'Month End as of (\d+/\d+/\d+) 1 MO 3 MO YTD 1 YR 3 YR 5 YR 10 YR 12/20/11 .{0,180}?SMH \(NAV\) (?:[-\d.]+ ){7}([-\d.]+) ', text)
+        y = match(r'30-Day SEC Yield\*? ([\d.]+)', text)
+        stamp = datetime.strptime(p[1], '%m/%d/%y').date().isoformat()
+        return metric(p[2], stamp, 'NAV total return p.a. (USD)', url), metric(y[1], stamp, '30-day SEC yield, not trailing distributions', url)
+    if ticker == 'SMHG':
+        import calendar
+        header = match(r'(\w+ \d{4}) VanEck Global Semiconductor ETF SMHG', text)
+        month = datetime.strptime(header[1], '%B %Y').date()
+        stamp = month.replace(day=calendar.monthrange(month.year, month.month)[1])
+        match(r'04 August 2026 .*?Since Inception', text)
+        p = match(r'\bTotal return (?:[-\d.]+ ){6}([-\d.]+) ', text)
+        y = match(r'Dividend yield ([\d.]+)%', text)
+        short = stamp < date(2027, 8, 4)
+        basis = 'Cumulative since launch (AUD), not annualised' if short else 'Total return p.a. (AUD)'
+        perf = metric(p[1], stamp.isoformat(), basis, url)
+        perf['cumulative'] = short
+        return perf, metric(y[1], stamp.isoformat(), 'Portfolio dividend yield, not ETF distributions', url)
+    raise ValueError('Unknown fund')
+
+
 def fetch_fund(ticker):
+    if ticker in CHIP_SOURCES:
+        url = CHIP_SOURCES[ticker]
+        return parse_chip(ticker, pdf_text(url) if url.endswith('.pdf') else text_page(url), url)
     if ticker in ('VT', 'VTI'):
         url = 'https://investor.vanguard.com/irr/funds/profile/' + {'VT': '3141', 'VTI': '0970'}[ticker]
         return parse_us(request(url).json(), ticker, url)
@@ -120,7 +164,7 @@ def main():
     return refresh(args.page)
 
 
-TICKERS = ('VT', 'VTI', 'GPIX', 'QQQI', 'BTCI', 'VTS', 'IVV', 'NDQ', 'VAS', 'VEU', 'IBTC', 'VGS')
+TICKERS = ('VT', 'VTI', 'GPIX', 'QQQI', 'BTCI', 'VTS', 'IVV', 'NDQ', 'VAS', 'VEU', 'IBTC', 'VGS', *CHIP_SOURCES)
 
 
 def validate_metric(m, date=None, *, ticker=None, role='performance'):
@@ -145,7 +189,7 @@ def publish(path, results, errors, now):
     last = previous[1] if previous else 'Not yet verified'
     if not errors:
         if set(results) != set(TICKERS):
-            raise ValueError('Publication requires exactly 12 ETFs')
+            raise ValueError(f'Publication requires exactly {len(TICKERS)} ETFs')
         seen = []
         def update_row(found):
             row = found[0]
@@ -171,13 +215,13 @@ def publish(path, results, errors, now):
         document = re.sub(r'<tr>.*?</tr>', update_row, document, flags=re.S)
         if set(seen) != set(TICKERS):
             raise ValueError('Page is missing ETF rows')
-        ranking = sorted((results[t][0]['value'], t) for t in TICKERS)
+        ranking = sorted((results[t][0]['value'], t) for t in TICKERS if not results[t][0].get('cumulative'))
         for title, (v, t) in [('Top listed performance', ranking[-1]), ('Lowest listed performance', ranking[0])]:
             document, n = re.subn(r'(<span class="label">' + title + r'</span><span class="value">).*?(</span>)', lambda x: x[1] + f'{t} {v:.2f}%' + x[2], document)
             if n != 1:
                 raise ValueError('Missing summary ranking')
         last = now
-    status = ('STALE / ERROR — all prior figures retained. Failed: ' + ', '.join(sorted(errors))) if errors else '12/12 ETFs verified; 23 numeric metrics + IBTC distribution policy'
+    status = ('STALE / ERROR — all prior figures retained. Failed: ' + ', '.join(sorted(errors))) if errors else f'{len(results)}/{len(TICKERS)} ETFs verified; {sum(m["value"] is not None for pair in results.values() for m in pair)} numeric metrics + IBTC distribution policy'
     from zoneinfo import ZoneInfo
     display = datetime.fromisoformat(last).astimezone(ZoneInfo('Australia/Sydney')).strftime('%d %b %Y, %H:%M %Z') if last != 'Not yet verified' else last
     if errors:
@@ -278,7 +322,7 @@ def match(pattern, text):
 def source_date(value):
     # Normalize only the abbreviated month, never the prefix of September.
     value = re.sub(r'\bSept\b', 'Sep', value).strip()
-    for fmt in ('%Y-%m-%d', '%m/%d/%Y', '%d-%b-%Y', '%d %B %Y'):
+    for fmt in ('%Y-%m-%d', '%m/%d/%Y', '%d-%b-%Y', '%d %B %Y', '%d %b %Y', '%b %d, %Y'):
         try:
             return datetime.strptime(value[:10] if fmt == '%Y-%m-%d' else value, fmt).date().isoformat()
         except ValueError:

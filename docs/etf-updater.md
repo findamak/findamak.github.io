@@ -1,6 +1,6 @@
 # Daily ETF issuer refresh
 
-`/usr/bin/python3 scripts/update_etf.py` refreshes **all 12 ETFs** in `etf.html`.
+`/usr/bin/python3 scripts/update_etf.py` refreshes **all 16 ETFs** in `etf.html`.
 It updates only the two performance/yield cells, their source/basis/date annotations,
 the high/low summary and refresh status. AUM, inception dates, names, existing notes,
 and fund-page links are preserved. This is separate from `fetch-etf.py`.
@@ -51,6 +51,10 @@ paths for controlled testing. Direct updater invocations should not overlap.
 | VTS, VAS, VEU, VGS | GET `https://www.vanguard.com.au/personal/api/products/personal/funds/etf`; match port IDs 0970,8205,0991,8212; select `ANNL` + `ITD`, not cumulative returns | GET `.../personal/fund/{portId}/overview`; cash distributions / NAV, **ex-date** window; CASH tax component for VAS/VGS, INC for VTS/VEU, never grossed-up or summed tax components |
 | GPIX | POST `https://am.gs.com/services/funds`, public website GraphQL `getFundsDetail`; `country=us,language=en,audience=advisors,pvNumber=PV105258,shareClassId=38149W622`; `averageAnnualizedReturns[id=nav].sinceInception` | `yield[label=twelveMthTrailingYield]`, own asAtDate |
 | QQQI, BTCI | GET `https://neosfunds.com/{qqqi,btci}/`; first monthly NAV performance table, **Inception (Annualized)** column, never Inception (Cumulative) or the older quarterly banner | Explicit **12-Month Trailing Distribution Rate**, may include return of capital; not forward annualized distribution rate or earned income |
+| SEMI | Global X AU fund total return since inception p.a. | Issuer 12-month yield |
+| SMHG | VanEck AU monthly factsheet, fund total return (cumulative until first anniversary, omitted from annualised rankings) | Portfolio dividend yield, not fund cash distributions |
+| SMH | VanEck US monthly factsheet, month-end NAV life return | 30-day SEC yield |
+| SOXX | iShares US average annual NAV inception return | 12m trailing yield |
 | IVV (ASX) | GET `https://www.blackrock.com/au/products/275304/ishares-s-p-500-etf`; Average Annual, Total Return, Incept. | 12m Trailing Yield and its own date |
 | NDQ | GET `https://www.betashares.com.au/fund/nasdaq-100-etf/`; Since inception p.a., fund not benchmark | 12 mth distribution yield |
 | IBTC | GET `https://www.monochrome.au/files/monochrome-bitcoin-etf-fund-factsheet`; follows current PDF redirect; `Since Inception p.a.` in IBTC row | **N/A**, not a fabricated 0%. Freshly downloaded `.../monochrome-bitcoin-etf-product-disclosure-statement` must state: “In the normal course Holders should not expect to receive any distributions of ordinary income.” Policy document date displayed separately |
@@ -68,8 +72,8 @@ performance numbers differ in currency and period and are not directly comparabl
 
 - Four workers; request timeout 45 seconds and up to three attempts with backoff.
   `curl_cffi` Chrome TLS works for issuer sites that reject ordinary urllib.
-- All 12 pairs must validate before **any numeric cell** changes. Success means
-  23 numeric figures plus a verified IBTC distribution policy, not 24 yields.
+- All 16 pairs must validate before **any numeric cell** changes. Success means
+  31 numeric figures plus a verified IBTC distribution policy.
 - Reject missing/ambiguous fields, nonfinite/out-of-range numbers, future dates,
   daily calculated-yield NAV dates older than 10 days, and published numeric
   dates older than 120 days. An older current PDS is not a market quote and is

@@ -69,12 +69,14 @@ class ETFTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             p = Path(temp) / 'etf.html'
             p.write_text(original)
+            good['SMHG'][0].update(value=-44, cumulative=True)
             m.publish(p, good, {}, '2026-09-18T01:00:00+00:00')
+            self.assertNotIn('SMHG -44.00%', p.read_text())
             success = p.read_text()
             self.assertIn('2026-09-18T01:00:00+00:00', success)
             self.assertIn('18 Sep 2026, 11:00 AEST', success)
             self.assertIn('id="etf-refresh-status"', success)
-            self.assertEqual(success.count('data-etf-basis='), 24)
+            self.assertEqual(success.count('data-etf-basis='), 2 * len(m.TICKERS))
             # Other columns must remain byte-for-byte unchanged.
             import re
             before = [re.findall(r'<td.*?</td>', x, re.S) for x in re.findall(r'<tr>.*?</tr>', original, re.S) if 'class="ticker"' in x]
