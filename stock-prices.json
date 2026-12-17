@@ -3,15 +3,15 @@
     {
       "symbol": "IREN",
       "name": "Iris Energy",
-      "price": 13.195,
-      "change": 7.36,
+      "price": 13.19,
+      "change": 7.32,
       "type": "stock"
     },
     {
       "symbol": "LLY",
       "name": "Eli Lilly",
-      "price": 1324.79,
-      "change": -0.47,
+      "price": 1325.75,
+      "change": -0.4,
       "type": "stock"
     },
     {
@@ -66,35 +66,35 @@
     {
       "symbol": "GPIX",
       "name": "Goldman Sachs Income ETF",
-      "price": 51.9698,
-      "change": 2.85,
+      "price": 52.11,
+      "change": 3.13,
       "type": "stock"
     },
     {
       "symbol": "QQQI",
       "name": "Neos Nasdaq 100 Income ETF",
-      "price": 49.28,
-      "change": 3.7,
+      "price": 49.38,
+      "change": 3.91,
       "type": "stock"
     },
     {
       "symbol": "MRVL",
       "name": "Marvell Technology",
-      "price": 176.28,
-      "change": 10.76,
+      "price": 176.685,
+      "change": 11.02,
       "type": "stock"
     },
     {
       "symbol": "GLW",
       "name": "Corning Inc",
-      "price": 111.92,
-      "change": 5.99,
+      "price": 112.025,
+      "change": 6.09,
       "type": "stock"
     },
     {
       "symbol": "SPX",
       "name": "S&P 500",
-      "price": 7196.8599,
+      "price": 7196.6001,
       "change": 3.19,
       "type": "index"
     },
@@ -108,29 +108,29 @@
     {
       "symbol": "GOLD",
       "name": "Gold/oz",
-      "price": 3724.3999,
-      "change": 2.35,
+      "price": 3724.1001,
+      "change": 2.34,
       "type": "commodity"
     },
     {
       "symbol": "SILVER",
       "name": "Silver/oz",
-      "price": 43.705,
-      "change": 5.62,
+      "price": 43.72,
+      "change": 5.65,
       "type": "commodity"
     },
     {
       "symbol": "BZ",
       "name": "Brent Crude",
-      "price": 87.4,
-      "change": 1.42,
+      "price": 87.46,
+      "change": 1.49,
       "type": "commodity"
     },
     {
       "symbol": "CL",
       "name": "WTI Crude",
-      "price": 80.56,
-      "change": 2.83,
+      "price": 80.66,
+      "change": 2.96,
       "type": "commodity"
     },
     {
@@ -141,5 +141,5 @@
       "type": "forex"
     }
   ],
-  "lastUpdated": "2026-12-18T08:00:13.245719"
+  "lastUpdated": "2026-12-18T08:05:12.473683"
 }
