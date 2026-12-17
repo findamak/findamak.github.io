@@ -24,8 +24,8 @@
     {
       "symbol": "IBTC.XA",
       "name": "Monochrome Bitcoin ETF",
-      "price": 7.0,
-      "change": 0.14,
+      "price": 6.97,
+      "change": -0.29,
       "type": "stock"
     },
     {
@@ -38,29 +38,29 @@
     {
       "symbol": "VAS.AX",
       "name": "Vanguard Australian Shares Index ETF",
-      "price": 108.5,
-      "change": 0.23,
+      "price": 108.55,
+      "change": 0.28,
       "type": "stock"
     },
     {
       "symbol": "VEU.AX",
       "name": "Vanguard FTSE All-world ex-US ETF",
-      "price": 117.88,
-      "change": 0.61,
+      "price": 117.86,
+      "change": 0.59,
       "type": "stock"
     },
     {
       "symbol": "IVV.AX",
       "name": "iShares S&P 500 ETF",
-      "price": 72.79,
-      "change": 1.17,
+      "price": 72.78,
+      "change": 1.15,
       "type": "stock"
     },
     {
       "symbol": "NDQ.AX",
       "name": "BetaShares NASDAQ 100 ETF",
-      "price": 60.04,
-      "change": 1.97,
+      "price": 60.05,
+      "change": 1.99,
       "type": "stock"
     },
     {
@@ -108,38 +108,38 @@
     {
       "symbol": "GOLD",
       "name": "Gold/oz",
-      "price": 3700.0,
+      "price": 3699.8999,
       "change": -1.02,
       "type": "commodity"
     },
     {
       "symbol": "SILVER",
       "name": "Silver/oz",
-      "price": 42.925,
-      "change": -0.03,
+      "price": 42.99,
+      "change": 0.12,
       "type": "commodity"
     },
     {
       "symbol": "BZ",
       "name": "Brent Crude",
-      "price": 85.65,
-      "change": 2.98,
+      "price": 85.81,
+      "change": 3.17,
       "type": "commodity"
     },
     {
       "symbol": "CL",
       "name": "WTI Crude",
-      "price": 79.37,
-      "change": 4.32,
+      "price": 79.5,
+      "change": 4.5,
       "type": "commodity"
     },
     {
       "symbol": "USDAUD",
       "name": "USD/AUD",
-      "price": 1.5594,
-      "change": 0.27,
+      "price": 1.5586,
+      "change": 0.22,
       "type": "forex"
     }
   ],
-  "lastUpdated": "2026-12-17T13:35:13.662571"
+  "lastUpdated": "2026-12-17T13:40:12.888742"
 }
