@@ -24,43 +24,43 @@
     {
       "symbol": "IBTC.XA",
       "name": "Monochrome Bitcoin ETF",
-      "price": 7.0,
-      "change": 0,
+      "price": 6.97,
+      "change": -0.43,
       "type": "stock"
     },
     {
       "symbol": "VBTC.AX",
       "name": "Vaneck Bitcoin ETF",
-      "price": 14.25,
-      "change": 0.64,
+      "price": 14.22,
+      "change": 0.42,
       "type": "stock"
     },
     {
       "symbol": "VAS.AX",
       "name": "Vanguard Australian Shares Index ETF",
-      "price": 109.16,
-      "change": 0.72,
+      "price": 109.11,
+      "change": 0.67,
       "type": "stock"
     },
     {
       "symbol": "VEU.AX",
       "name": "Vanguard FTSE All-world ex-US ETF",
-      "price": 117.7,
-      "change": -0.22,
+      "price": 118.0,
+      "change": 0.03,
       "type": "stock"
     },
     {
       "symbol": "IVV.AX",
       "name": "iShares S&P 500 ETF",
-      "price": 74.1,
-      "change": 1.69,
+      "price": 74.09,
+      "change": 1.67,
       "type": "stock"
     },
     {
       "symbol": "NDQ.AX",
       "name": "BetaShares NASDAQ 100 ETF",
-      "price": 61.34,
-      "change": 1.89,
+      "price": 61.37,
+      "change": 1.94,
       "type": "stock"
     },
     {
@@ -108,29 +108,29 @@
     {
       "symbol": "GOLD",
       "name": "Gold/oz",
-      "price": 3711.7,
-      "change": 2.0,
+      "price": 3710.8,
+      "change": 1.98,
       "type": "commodity"
     },
     {
       "symbol": "SILVER",
       "name": "Silver/oz",
-      "price": 43.47,
-      "change": 5.05,
+      "price": 43.505,
+      "change": 5.13,
       "type": "commodity"
     },
     {
       "symbol": "BZ",
       "name": "Brent Crude",
-      "price": 87.18,
-      "change": 1.16,
+      "price": 87.19,
+      "change": 1.17,
       "type": "commodity"
     },
     {
       "symbol": "CL",
       "name": "WTI Crude",
-      "price": 80.5,
-      "change": 2.76,
+      "price": 80.4,
+      "change": 2.63,
       "type": "commodity"
     },
     {
@@ -141,5 +141,5 @@
       "type": "forex"
     }
   ],
-  "lastUpdated": "2026-12-18T10:25:13.317870"
+  "lastUpdated": "2026-12-18T10:30:13.476883"
 }
