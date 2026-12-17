@@ -12,7 +12,8 @@ import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CHILDREN = ('chiara', 'cooper')
+COUNTS = {'chiara': 15, 'cooper': 10}
+CHILDREN = tuple(COUNTS)
 
 
 def extract_exercises(html):
@@ -80,17 +81,30 @@ def publish_updates(updates):
 
 def generate_batch(previous, executable='/home/amak/.local/bin/hermes', timeout=300):
     prompt = '''Create a genuinely NEW set of Australian primary-school exercises.
-Return ONLY a JSON object with exactly two keys: chiara and cooper, each an array
-of exactly 10 exercises. No markdown fences, explanation, tools or file operations.
+Return ONLY a JSON object with exactly two keys: chiara and cooper, with exactly
+15 exercises in chiara and 10 in cooper. No markdown fences, explanation, tools or file operations.
 Each exercise has type (choice or input), title, question, prompt, answer.
 Choice: exactly four string options, answer is one option verbatim.
 Input: options is [], answer is a string or list of 1-6 distinct accepted strings.
 All strings must be nonempty printable ASCII; no '<' or Unicode. No other fields.
 Each question must be unique across the batch and DIFFERENT from every old question
 below, not just changing punctuation/case. Use new contexts, numbers and words.
-Chiara age 8: 3 numeracy (varied), 3 spelling, 2 grammar/punctuation, 2 reading or
-reasoning. Prioritise NAPLAN-style skills at a suitable Year 3 level. Australian
-spelling. Cooper age 5: foundational literacy (sounds, letters, simple words),
+Chiara: 15 Year 3 NAPLAN-style questions, Australian spelling. Mix these skills:
+- 4 mental maths questions: two- and three-digit addition and subtraction. Use
+  bridging, partitioning and compensation. Include a choice of strategy with
+  reasons and invite a spoken explanation. Start with a manageable success.
+- 2 number lines: missing values, relative size and distance. End each question
+  with five evenly spaced labels like 20 | 25 | ? | 35 | 40 (new values each time).
+- 1 measurement problem using equal groups or geometry.
+- 4 typed spelling corrections: two everyday and two topic words in context.
+  Ask for one word; give a useful clue, not the spelling. Invite handwriting.
+- 2 writing questions: imitate a model sentence then invent one aloud or on
+  paper; edit grammar or punctuation. Only grade a definite choice.
+- 2 short reading tasks: sequence events using a timeline and infer cause and
+  effect from science observations. Supply all evidence in the question.
+Use engaging contexts such as dance, sport, wildlife and ocean care. Interleave
+skills; do not mention school, assessment results or personal information.
+ Cooper age 5: foundational literacy (sounds, letters, simple words),
 numeracy (counting, small addition/subtraction), plus shapes/patterns/story/kindness.
 Keep questions short and self-contained. No unavailable pictures or audio.
 Check every answer, spelling clue and calculation internally; exactly one correct
@@ -154,8 +168,8 @@ def validate_batch(batch, previous):
             raise ValueError('Expected nonempty printable ASCII text without < (max 1000 chars)')
     for child in CHILDREN:
         rows = batch[child]
-        if not isinstance(rows, list) or len(rows) != 10:
-            raise ValueError(child + ': expected exactly 10 questions')
+        if not isinstance(rows, list) or len(rows) != COUNTS[child]:
+            raise ValueError(f'{child}: expected exactly {COUNTS[child]} questions')
         for q in rows:
             if not isinstance(q, dict) or q.get('type') not in ('choice', 'input'):
                 raise ValueError(child + ': unknown question type')
@@ -213,7 +227,7 @@ def main():
         args.output.write_text(json.dumps(batch, indent=2, ensure_ascii=True) + '\n', encoding='ascii')
     if not args.check:
         publish_updates(updates)
-    print('validated 20 fresh questions (10 per child); ' + ('pages unchanged' if args.check else 'pages updated'))
+    print('validated 25 fresh questions (15 Chiara, 10 Cooper); ' + ('pages unchanged' if args.check else 'pages updated'))
 
 
 if __name__ == '__main__':

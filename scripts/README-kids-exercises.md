@@ -23,10 +23,11 @@ has a 300-second timeout and its process group is killed on timeout. Real stderr
 nonzero exit status, JSON failures and validation errors are logged; no guessed or
 preset content is substituted on failure. There are no unbounded retries.
 
-Each set must contain exactly **10 questions per child**. The prompt prioritises:
+Each set must contain exactly **15 questions for Chiara and 10 for Cooper**. The prompt prioritises:
 
-- **Chiara, 8:** three numeracy, three spelling, two grammar/punctuation, and two
-  reading/reasoning questions, with Australian spelling and NAPLAN-style skills.
+- **Chiara, 8:** four mental calculations, two number lines, one measurement task,
+  four typed spelling tasks, two sentence tasks and two history/science reading tasks.
+  Five labels separated by pipes at the end of a question render as a number line.
 - **Cooper, 5:** foundational letters/sounds/words and numeracy, plus variety such
   as shapes, patterns, simple stories and kindness.
 

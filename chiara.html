@@ -136,7 +136,11 @@ a { color: #f8fbff; }
 .option.wrong { border-color: #ff6b8a; background: #4a1e2b; color: #ffffff; }
 .feedback.good { color: #51e38a; }
 .feedback.bad { color: #ff8aa2; }
-  </style>
+  .number-line { display: block; margin: 16px 0; background: #362950; color: white; padding: 12px 0; border-radius: 12px; }
+.number-line span { display: inline-block; width: 20%; text-align: center; font-size: 16px; }
+.number-line span:before { display: block; content: ''; height: 14px; background: linear-gradient(to right, transparent 48%, #ffd166 48%, #ffd166 52%, transparent 52%); border-bottom: 2px solid #ffd166; margin-bottom: 5px; }
+.number-line .missing { color: #ffd166; font-weight: bold; }
+</style>
 </head>
 <body>
   <a class="skip-link" href="#exerciseGrid">Skip to exercises</a>
@@ -152,11 +156,11 @@ a { color: #f8fbff; }
   <section class="hero">
     <span class="kicker"><span class="spark"></span>Smart challenges for an 8-year-old learner</span>
     <h1>Hi Chiara! Ready to learn?</h1>
-    <p class="subtitle">Ten interactive activities across maths, vocabulary, spelling, science, geography, time, money, fractions, reading, and logic.</p>
+    <p class="subtitle">Try 15 quick challenges. Grab a pencil, talk through your thinking and take a break after every five.</p>
     <div class="stats" aria-label="Page summary">
-      <div class="stat"><strong>10</strong><span>activities</span></div>
+      <div class="stat"><strong>15</strong><span>activities</span></div>
       <div class="stat"><strong>8</strong><span>years old</span></div>
-      <div class="stat"><strong>10</strong><span>tries allowed</span></div>
+      <div class="stat"><strong>Unlimited</strong><span>tries</span></div>
     </div>
   </section>
 
@@ -164,7 +168,7 @@ a { color: #f8fbff; }
     <section class="panel" aria-labelledby="activities-title">
       <div class="toolbar">
         <div class="progress-wrap">
-          <div class="progress-label"><span id="activities-title">Progress</span><span><span id="scoreNow">0</span>/<span id="scoreTotal">10</span> complete</span></div>
+          <div class="progress-label"><span id="activities-title">Progress</span><span><span id="scoreNow">0</span>/<span id="scoreTotal">15</span> complete</span></div>
           <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
         </div>
         <button class="reset" type="button" id="resetProgress">Reset progress</button>
@@ -183,119 +187,153 @@ a { color: #f8fbff; }
     var pageId = "chiara";
         var exercises = [
   {
-    "type": "choice",
-    "title": "Building a Number",
-    "question": "Which number has 6 hundreds, 0 tens and 3 ones?",
-    "prompt": "Think about the position of each digit.",
-    "options": [
-      "A) 630",
-      "B) 306",
-      "C) 603",
-      "D) 360"
-    ],
-    "answer": "C) 603"
+    "type": "input",
+    "title": "Ribbon workshop",
+    "question": "Six dancers each need 25 cm of ribbon. How many centimetres do they need altogether?",
+    "prompt": "Pair up the dancers. How much ribbon does each pair need? Type the number.",
+    "options": [],
+    "answer": [
+      "150",
+      "150 cm",
+      "150cm"
+    ]
   },
   {
     "type": "input",
-    "title": "Garden Border",
-    "question": "A rectangular garden is 8 metres long and 5 metres wide. How many metres of edging are needed to go all the way around it?",
-    "prompt": "Add the lengths of all four sides. Enter a number.",
+    "title": "Word detective",
+    "question": "Fix the word in capitals: We stayed inside BECOZ it was pouring.",
+    "prompt": "Write the word on paper first. Think about the word cause. Now type the whole word.",
     "options": [],
-    "answer": "26"
-  },
-  {
-    "type": "choice",
-    "title": "School Club Votes",
-    "question": "In a school vote, art got 17 votes, chess got 9 votes and dance got 14 votes. How many more votes did art get than chess?",
-    "prompt": "Find the difference between the two vote counts.",
-    "options": [
-      "A) 8",
-      "B) 5",
-      "C) 3",
-      "D) 26"
-    ],
-    "answer": "A) 8"
+    "answer": "because"
   },
   {
     "type": "input",
-    "title": "Silent Letter",
-    "question": "Write the word that means the part of your leg that bends between your thigh and your shin. It sounds like 'nee'.",
-    "prompt": "Remember the silent letter at the beginning.",
+    "title": "Jump to fifty",
+    "question": "The morning show sold 48 tickets and the afternoon show sold 27. How many tickets sold in all?",
+    "prompt": "Move 2 from 27 to 48. Why is the new sum easier? Say it, then type the total.",
     "options": [],
-    "answer": "knee"
-  },
-  {
-    "type": "choice",
-    "title": "Breakfast Spelling",
-    "question": "Which spelling completes the sentence? I ate toast and eggs for ___.",
-    "prompt": "Think about the two smaller words that make up the name of this meal.",
-    "options": [
-      "A) brekfast",
-      "B) breakfest",
-      "C) breckfast",
-      "D) breakfast"
-    ],
-    "answer": "D) breakfast"
+    "answer": "75"
   },
   {
     "type": "input",
-    "title": "Adding an Ending",
-    "question": "Add 'ing' to 'hop' to complete the sentence: The kangaroo was ___ across the paddock.",
-    "prompt": "Think about whether the last letter needs to be doubled.",
+    "title": "Find the middle",
+    "question": "What number belongs at the missing mark? 240 | 250 | ? | 270 | 280",
+    "prompt": "Look at the first jump. How can you check your answer by counting back from 280?",
     "options": [],
-    "answer": "hopping"
+    "answer": "260"
   },
   {
     "type": "choice",
-    "title": "Yesterday's Adventure",
-    "question": "Which word completes this sentence correctly? Yesterday, Amira ___ her bike to the oval.",
-    "prompt": "Choose the verb that shows the action happened in the past.",
+    "title": "Borrow a pattern",
+    "question": "Read: As the music started, the dancers spun. Which sentence uses the same pattern?",
+    "prompt": "Look for an opening with As, then a comma and a complete idea. Try making your own sentence aloud.",
     "options": [
-      "A) rides",
-      "B) rode",
-      "C) riding",
-      "D) ride"
+      "A) The crowd cheered as we bowed.",
+      "B) As the curtain rose, the crowd cheered.",
+      "C) The curtain rose and we waved.",
+      "D) The crowd cheered. We bowed."
     ],
-    "answer": "B) rode"
+    "answer": "B) As the curtain rose, the crowd cheered."
+  },
+  {
+    "type": "input",
+    "title": "Ocean spelling",
+    "question": "Correct the word in capitals: Plastic POLUTION can harm turtles.",
+    "prompt": "Think of pollute. Keep its double letter. Write the new word neatly, then type it.",
+    "options": [],
+    "answer": "pollution"
   },
   {
     "type": "choice",
-    "title": "Who Owns the Hat?",
-    "question": "The hat belongs to one farmer. Which sentence shows this correctly?",
-    "prompt": "Look for the apostrophe that shows ownership.",
+    "title": "A clever shortcut",
+    "question": "A hall has 346 seats. There are 98 people seated. Which shortcut finds the empty seats correctly?",
+    "prompt": "Imagine taking away 100. Did you take away too many seats or too few?",
     "options": [
-      "A) The farmers hat is brown.",
-      "B) The farmers' hat is brown.",
-      "C) The farmer's hat is brown.",
-      "D) The farmer hat's is brown."
+      "A) Subtract 100, then subtract 2 more.",
+      "B) Subtract 90, then add 8.",
+      "C) Subtract 100, then add 2 back.",
+      "D) Subtract 100 and stop."
     ],
-    "answer": "C) The farmer's hat is brown."
+    "answer": "C) Subtract 100, then add 2 back."
   },
   {
     "type": "choice",
-    "title": "A Surprise Outside",
-    "question": "Zara woke to a loud rumble. She saw a flash in the sky and heard rain beating against her window. What was most likely happening?",
-    "prompt": "Put the clues about the sounds and the sky together.",
+    "title": "Clues from the past",
+    "question": "A museum has a photo from 1955, a diary from 1920 and a poster from 1980. Which order puts the oldest first?",
+    "prompt": "Sketch a timeline on paper. Put the earliest year on the left.",
     "options": [
-      "A) A thunderstorm was passing.",
-      "B) The sun was rising.",
-      "C) A lawn was being watered.",
-      "D) A rainbow was fading."
+      "A) Poster, photo, diary",
+      "B) Photo, diary, poster",
+      "C) Diary, poster, photo",
+      "D) Diary, photo, poster"
     ],
-    "answer": "A) A thunderstorm was passing."
+    "answer": "D) Diary, photo, poster"
+  },
+  {
+    "type": "input",
+    "title": "Everyday spelling",
+    "question": "Fix the word in capitals: We packed our lunch and BROT it to the park.",
+    "prompt": "It means carried here. It rhymes with thought. Type just the corrected word.",
+    "options": [],
+    "answer": "brought"
+  },
+  {
+    "type": "input",
+    "title": "The last jump",
+    "question": "Which number goes at the missing mark, closer to 500 than to 400? 400 | 425 | 450 | ? | 500",
+    "prompt": "Each gap is equal. Say how far your number is from each end.",
+    "options": [],
+    "answer": "475"
   },
   {
     "type": "choice",
-    "title": "Pet Detectives",
-    "question": "Ben, Ruby and Kai each own a different pet: a fish, a cat or a rabbit. Ruby owns the cat. Ben's pet lives in water. Which pet does Kai own?",
-    "prompt": "Work out Ruby's and Ben's pets first, then see which pet is left.",
+    "title": "Edit the invitation",
+    "question": "Which question is ready to send?",
+    "prompt": "Check the first letter, the name of the day and the end mark. Copy the correct question in your best handwriting.",
     "options": [
-      "A) The fish",
-      "B) The cat",
-      "C) A dog",
-      "D) The rabbit"
+      "A) Can you dance on Friday?",
+      "B) Can you dance on friday?",
+      "C) can you dance on Friday?",
+      "D) Can you dance on Friday."
     ],
-    "answer": "D) The rabbit"
+    "answer": "A) Can you dance on Friday?"
+  },
+  {
+    "type": "input",
+    "title": "Beach clean-up",
+    "question": "Two teams collect 275 and 49 bottle tops. How many do they collect together?",
+    "prompt": "Try adding 50 instead of 49. What small change must you make at the end?",
+    "options": [],
+    "answer": "324"
+  },
+  {
+    "type": "input",
+    "title": "Science spelling",
+    "question": "Fix the word in capitals: A reef is a HABBITAT for many fish.",
+    "prompt": "The word means a place where a living thing makes its home. Say the three parts slowly, then type it.",
+    "options": [],
+    "answer": "habitat"
+  },
+  {
+    "type": "choice",
+    "title": "The shady spot",
+    "question": "Two equal ice cubes sit on matching plates. One is in warm sunlight and one in cool shade. The sunny one melts first. Which explanation best fits?",
+    "prompt": "Look for what was different. Say your reason using because.",
+    "options": [
+      "A) The sunny cube started smaller.",
+      "B) The plates were different sizes.",
+      "C) The sunny cube received more heat.",
+      "D) The shaded cube was in a freezer."
+    ],
+    "answer": "C) The sunny cube received more heat."
+  },
+  {
+    "type": "input",
+    "title": "Finish at the pool",
+    "question": "A swimming club has 83 towels. Swimmers borrow 38. How many towels are left?",
+    "prompt": "Try counting up from 38 to 40, then to 80, then to 83. Add the jumps. How else could you check?",
+    "options": [],
+    "answer": "45"
   }
 ];</script>
   <script>
@@ -395,7 +433,20 @@ a { color: #f8fbff; }
     var feedback = makeEl('div', 'feedback');
 
     setText(title, (index + 1) + '. ' + ex.title);
-    setText(question, ex.question);
+    var marks = ex.question.match(/((?:[0-9?]+\s*\|\s*){4}[0-9?]+)\s*$/);
+    if (marks && marks[1].indexOf('?') !== -1) {
+      setText(question, ex.question.slice(0, marks.index));
+      var line = makeEl('div', 'number-line');
+      var labels = marks[1].split(/\s*\|\s*/);
+      for (var j = 0; j < labels.length; j += 1) {
+        var mark = makeEl('span', labels[j] === '?' ? 'missing' : '');
+        setText(mark, labels[j]);
+        line.appendChild(mark);
+      }
+      question.appendChild(line);
+    } else {
+      setText(question, ex.question);
+    }
     setText(prompt, ex.prompt || '');
     feedback.setAttribute('aria-live', 'polite');
 
@@ -417,7 +468,7 @@ a { color: #f8fbff; }
           btn.type = 'button';
           setText(btn, optionText);
           btn.onclick = function () {
-            var ok = normalise(optionText) === normalise(ex.answer);
+            var ok = optionText === ex.answer;
             setClass(btn, ok ? 'option correct' : 'option wrong');
             if (ok) {
               var buttons = options.getElementsByTagName('button');
@@ -435,6 +486,10 @@ a { color: #f8fbff; }
       var check = makeEl('button', 'check');
       input.type = 'text';
       input.autocomplete = 'off';
+      input.setAttribute('autocorrect', 'off');
+      input.setAttribute('autocapitalize', 'off');
+      input.setAttribute('spellcheck', 'false');
+      input.setAttribute('aria-label', ex.title + ' answer');
       input.placeholder = 'Type your answer';
       check.type = 'button';
       setText(check, 'Check');

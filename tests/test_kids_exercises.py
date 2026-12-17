@@ -14,7 +14,7 @@ spec.loader.exec_module(kids)
 def candidate():
     return {child: [dict(type='choice', title='Numeracy', question='%s fresh question %s?' % (child, i),
                         prompt='Think carefully.', options=['1', '2', '3', '4'], answer='2')
-                    for i in range(10)] for child in ('chiara', 'cooper')}
+                    for i in range(15 if child == "chiara" else 10)] for child in ('chiara', 'cooper')}
 
 
 class ValidationTests(unittest.TestCase):
@@ -37,6 +37,8 @@ class ValidationTests(unittest.TestCase):
             cases.append(data)
         bad(lambda d: d.pop('cooper'))
         bad(lambda d: d['chiara'].pop())
+        bad(lambda d: d['cooper'].pop())
+        bad(lambda d: d['chiara'].__delitem__(slice(10, None)))
         bad(lambda d: d['chiara'][0].update(question='chiara old question!'))
         bad(lambda d: d['chiara'][1].update(question=d['chiara'][0]['question']))
         bad(lambda d: d['chiara'][0].update(options=['1','1','3','4']))
@@ -137,7 +139,7 @@ class CommandTests(unittest.TestCase):
             before = {p: p.read_bytes() for p in root.glob('*.html')}
             result = subprocess.run(command + ['--check'], capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertIn('validated 20 fresh questions', result.stdout)
+            self.assertIn('validated 25 fresh questions', result.stdout)
             self.assertEqual(before, {p: p.read_bytes() for p in before})
             source.write_text('{}')
             result = subprocess.run(command, capture_output=True, text=True)
