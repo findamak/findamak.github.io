@@ -24,43 +24,43 @@
     {
       "symbol": "IBTC.XA",
       "name": "Monochrome Bitcoin ETF",
-      "price": 7.07,
-      "change": 1.0,
+      "price": 6.98,
+      "change": -0.29,
       "type": "stock"
     },
     {
       "symbol": "VBTC.AX",
       "name": "Vaneck Bitcoin ETF",
-      "price": 14.17,
-      "change": 0.07,
+      "price": 14.18,
+      "change": 0.14,
       "type": "stock"
     },
     {
       "symbol": "VAS.AX",
       "name": "Vanguard Australian Shares Index ETF",
-      "price": 108.89,
-      "change": 0.47,
+      "price": 109.0,
+      "change": 0.57,
       "type": "stock"
     },
     {
       "symbol": "VEU.AX",
       "name": "Vanguard FTSE All-world ex-US ETF",
-      "price": 116.5,
-      "change": -1.24,
+      "price": 116.55,
+      "change": -1.2,
       "type": "stock"
     },
     {
       "symbol": "IVV.AX",
       "name": "iShares S&P 500 ETF",
-      "price": 74.07,
-      "change": 1.65,
+      "price": 74.06,
+      "change": 1.63,
       "type": "stock"
     },
     {
       "symbol": "NDQ.AX",
       "name": "BetaShares NASDAQ 100 ETF",
-      "price": 61.32,
-      "change": 1.86,
+      "price": 61.26,
+      "change": 1.76,
       "type": "stock"
     },
     {
@@ -108,38 +108,38 @@
     {
       "symbol": "GOLD",
       "name": "Gold/oz",
-      "price": 3707.1001,
-      "change": 1.88,
+      "price": 3709.1001,
+      "change": 1.93,
       "type": "commodity"
     },
     {
       "symbol": "SILVER",
       "name": "Silver/oz",
-      "price": 43.42,
-      "change": 4.93,
+      "price": 43.43,
+      "change": 4.95,
       "type": "commodity"
     },
     {
       "symbol": "BZ",
       "name": "Brent Crude",
-      "price": 87.3,
-      "change": 1.3,
+      "price": 87.34,
+      "change": 1.35,
       "type": "commodity"
     },
     {
       "symbol": "CL",
       "name": "WTI Crude",
-      "price": 80.53,
-      "change": 2.8,
+      "price": 80.57,
+      "change": 2.85,
       "type": "commodity"
     },
     {
       "symbol": "USDAUD",
       "name": "USD/AUD",
-      "price": 1.5499,
+      "price": 1.5498,
       "change": -0.94,
       "type": "forex"
     }
   ],
-  "lastUpdated": "2026-12-18T11:40:12.955049"
+  "lastUpdated": "2026-12-18T11:45:13.104204"
 }
