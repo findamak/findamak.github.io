@@ -108,29 +108,29 @@
     {
       "symbol": "GOLD",
       "name": "Gold/oz",
-      "price": 3675.2,
+      "price": 3675.1001,
       "change": -1.59,
       "type": "commodity"
     },
     {
       "symbol": "SILVER",
       "name": "Silver/oz",
-      "price": 43.135,
-      "change": -0.43,
+      "price": 43.105,
+      "change": -0.5,
       "type": "commodity"
     },
     {
       "symbol": "BZ",
       "name": "Brent Crude",
-      "price": 88.16,
-      "change": -1.67,
+      "price": 88.23,
+      "change": -1.59,
       "type": "commodity"
     },
     {
       "symbol": "CL",
       "name": "WTI Crude",
-      "price": 81.01,
-      "change": -0.61,
+      "price": 81.05,
+      "change": -0.56,
       "type": "commodity"
     },
     {
@@ -141,5 +141,5 @@
       "type": "forex"
     }
   ],
-  "lastUpdated": "2026-12-19T09:05:12.293108"
+  "lastUpdated": "2026-12-19T09:10:13.184530"
 }
