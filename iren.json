@@ -1,25 +1,32 @@
 {
   "symbol": "IREN",
-  "date": "2026-12-17",
-  "close": 13.19,
+  "date": "2026-12-18",
+  "close": 14.18,
   "prior": {
     "30": {
-      "date": "2026-11-04",
-      "close": 21.71,
-      "change": -39.2
+      "date": "2026-11-05",
+      "close": 18.03,
+      "change": -21.4
     },
     "90": {
-      "date": "2026-08-11",
-      "close": 39.75,
-      "change": -66.8
+      "date": "2026-08-12",
+      "close": 43.67,
+      "change": -67.5
     },
     "252": {
-      "date": "2025-12-16",
-      "close": 36.59,
-      "change": -64.0
+      "date": "2025-12-17",
+      "close": 33.78,
+      "change": -58.0
     }
   },
   "updates": [
+    {
+      "date": "2026-12-18",
+      "title": "Texas grid review includes 3.2 GW of IREN projects, leaving 150 MW at Childress unresolved",
+      "fact": "IREN said its utilities confirmed that ERCOT classified 3.2 GW as Batch Zero Base Load: 2 GW across two Sweetwater projects, 600 MW at Childress and 600 MW at a new site in Roscoe. IREN is seeking inclusion of the remaining 150 MW under its 750 MW Childress grid agreement, citing an apparent administrative issue.",
+      "impact": "IREN says the 600 MW already available at Childress is enough for current customer contracts. The unresolved 150 MW matters for expansion. The 3.2 GW grid classification does not mean all that power is available today or that customers have taken delivery.",
+      "url": "https://iren.gcs-web.com/static-files/aeb3649c-c09b-4d94-a319-1707f1143354"
+    },
     {
       "date": "2026-12-17",
       "title": "IREN hands over its first managed AI cluster at Mackenzie",
