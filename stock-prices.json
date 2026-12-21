@@ -24,8 +24,8 @@
     {
       "symbol": "IBTC.XA",
       "name": "Monochrome Bitcoin ETF",
-      "price": 7.03,
-      "change": 2.18,
+      "price": 7.01,
+      "change": 1.89,
       "type": "stock"
     },
     {
@@ -38,8 +38,8 @@
     {
       "symbol": "VAS.AX",
       "name": "Vanguard Australian Shares Index ETF",
-      "price": 109.9,
-      "change": 0.75,
+      "price": 109.87,
+      "change": 0.72,
       "type": "stock"
     },
     {
@@ -52,15 +52,15 @@
     {
       "symbol": "IVV.AX",
       "name": "iShares S&P 500 ETF",
-      "price": 75.18,
-      "change": 1.9,
+      "price": 75.14,
+      "change": 1.84,
       "type": "stock"
     },
     {
       "symbol": "NDQ.AX",
       "name": "BetaShares NASDAQ 100 ETF",
-      "price": 62.75,
-      "change": 2.85,
+      "price": 62.7,
+      "change": 2.77,
       "type": "stock"
     },
     {
@@ -108,15 +108,15 @@
     {
       "symbol": "GOLD",
       "name": "Gold/oz",
-      "price": 3665.8999,
-      "change": -0.33,
+      "price": 3668.8,
+      "change": -0.25,
       "type": "commodity"
     },
     {
       "symbol": "SILVER",
       "name": "Silver/oz",
-      "price": 43.075,
-      "change": 0.77,
+      "price": 43.13,
+      "change": 0.9,
       "type": "commodity"
     },
     {
@@ -129,8 +129,8 @@
     {
       "symbol": "CL",
       "name": "WTI Crude",
-      "price": 81.06,
-      "change": -0.23,
+      "price": 81.07,
+      "change": -0.22,
       "type": "commodity"
     },
     {
@@ -141,5 +141,5 @@
       "type": "forex"
     }
   ],
-  "lastUpdated": "2026-12-21T14:45:13.829525"
+  "lastUpdated": "2026-12-21T14:50:13.869226"
 }
