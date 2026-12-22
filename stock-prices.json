@@ -31,35 +31,35 @@
     {
       "symbol": "VBTC.AX",
       "name": "Vaneck Bitcoin ETF",
-      "price": 14.18,
+      "price": 14.19,
       "change": 0,
       "type": "stock"
     },
     {
       "symbol": "VAS.AX",
       "name": "Vanguard Australian Shares Index ETF",
-      "price": 110.22,
+      "price": 110.21,
       "change": 0,
       "type": "stock"
     },
     {
       "symbol": "VEU.AX",
       "name": "Vanguard FTSE All-world ex-US ETF",
-      "price": 116.87,
+      "price": 116.9,
       "change": 0,
       "type": "stock"
     },
     {
       "symbol": "IVV.AX",
       "name": "iShares S&P 500 ETF",
-      "price": 75.4,
+      "price": 75.42,
       "change": 0,
       "type": "stock"
     },
     {
       "symbol": "NDQ.AX",
       "name": "BetaShares NASDAQ 100 ETF",
-      "price": 62.24,
+      "price": 62.29,
       "change": 0,
       "type": "stock"
     },
@@ -108,15 +108,15 @@
     {
       "symbol": "GOLD",
       "name": "Gold/oz",
-      "price": 3613.1,
-      "change": 0,
+      "price": 3613.3,
+      "change": -0.62,
       "type": "commodity"
     },
     {
       "symbol": "SILVER",
       "name": "Silver/oz",
       "price": 41.735,
-      "change": 0,
+      "change": -0.45,
       "type": "commodity"
     },
     {
@@ -129,17 +129,17 @@
     {
       "symbol": "CL",
       "name": "WTI Crude",
-      "price": 81.42,
-      "change": 0,
+      "price": 81.49,
+      "change": -0.55,
       "type": "commodity"
     },
     {
       "symbol": "USDAUD",
       "name": "USD/AUD",
-      "price": 1.5427,
-      "change": -0.27,
+      "price": 1.5428,
+      "change": -0.26,
       "type": "forex"
     }
   ],
-  "lastUpdated": "2026-12-22T16:05:13.029692"
+  "lastUpdated": "2026-12-22T16:10:12.893202"
 }
