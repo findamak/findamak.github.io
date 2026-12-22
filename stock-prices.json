@@ -3,15 +3,15 @@
     {
       "symbol": "IREN",
       "name": "Iris Energy",
-      "price": 12.25,
-      "change": -9.26,
+      "price": 12.235,
+      "change": -9.37,
       "type": "stock"
     },
     {
       "symbol": "LLY",
       "name": "Eli Lilly",
-      "price": 1321.79,
-      "change": 0.56,
+      "price": 1321.0699,
+      "change": 0.5,
       "type": "stock"
     },
     {
@@ -80,66 +80,66 @@
     {
       "symbol": "MRVL",
       "name": "Marvell Technology",
-      "price": 160.17,
-      "change": -8.42,
+      "price": 159.875,
+      "change": -8.59,
       "type": "stock"
     },
     {
       "symbol": "GLW",
       "name": "Corning Inc",
-      "price": 107.03,
-      "change": -3.34,
+      "price": 106.72,
+      "change": -3.62,
       "type": "stock"
     },
     {
       "symbol": "SPX",
       "name": "S&P 500",
-      "price": 7310.8701,
+      "price": 7311.1099,
       "change": -0.52,
       "type": "index"
     },
     {
       "symbol": "NDX",
       "name": "NASDAQ 100",
-      "price": 27471.7207,
-      "change": -1.53,
+      "price": 27479.2246,
+      "change": -1.5,
       "type": "index"
     },
     {
       "symbol": "GOLD",
       "name": "Gold/oz",
-      "price": 3605.8999,
-      "change": -0.83,
+      "price": 3609.3,
+      "change": -0.73,
       "type": "commodity"
     },
     {
       "symbol": "SILVER",
       "name": "Silver/oz",
-      "price": 41.405,
-      "change": -1.24,
+      "price": 41.485,
+      "change": -1.05,
       "type": "commodity"
     },
     {
       "symbol": "BZ",
       "name": "Brent Crude",
-      "price": 91.31,
-      "change": 0.77,
+      "price": 91.37,
+      "change": 0.84,
       "type": "commodity"
     },
     {
       "symbol": "CL",
       "name": "WTI Crude",
-      "price": 84.4,
-      "change": 3.0,
+      "price": 84.45,
+      "change": 3.06,
       "type": "commodity"
     },
     {
       "symbol": "USDAUD",
       "name": "USD/AUD",
-      "price": 1.5372,
-      "change": -0.63,
+      "price": 1.5373,
+      "change": -0.62,
       "type": "forex"
     }
   ],
-  "lastUpdated": "2026-12-23T07:35:13.295480"
+  "lastUpdated": "2026-12-23T07:40:13.470271"
 }
