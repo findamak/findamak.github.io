@@ -3,14 +3,14 @@
     {
       "symbol": "IREN",
       "name": "Iris Energy",
-      "price": 12.37,
+      "price": 12.455,
       "change": 0,
       "type": "stock"
     },
     {
       "symbol": "LLY",
       "name": "Eli Lilly",
-      "price": 1331.0,
+      "price": 1328.83,
       "change": 0,
       "type": "stock"
     },
@@ -66,57 +66,57 @@
     {
       "symbol": "GPIX",
       "name": "Goldman Sachs Income ETF",
-      "price": 53.1995,
+      "price": 53.19,
       "change": 0,
       "type": "stock"
     },
     {
       "symbol": "QQQI",
       "name": "Neos Nasdaq 100 Income ETF",
-      "price": 50.1751,
+      "price": 50.185,
       "change": 0,
       "type": "stock"
     },
     {
       "symbol": "MRVL",
       "name": "Marvell Technology",
-      "price": 162.215,
+      "price": 162.675,
       "change": 0,
       "type": "stock"
     },
     {
       "symbol": "GLW",
       "name": "Corning Inc",
-      "price": 109.07,
+      "price": 109.125,
       "change": 0,
       "type": "stock"
     },
     {
       "symbol": "SPX",
       "name": "S&P 500",
-      "price": 7362.29,
+      "price": 7363.71,
       "change": 0,
       "type": "index"
     },
     {
       "symbol": "NDX",
       "name": "NASDAQ 100",
-      "price": 27786.9629,
+      "price": 27800.7441,
       "change": 0,
       "type": "index"
     },
     {
       "symbol": "GOLD",
       "name": "Gold/oz",
-      "price": 3631.6001,
-      "change": 0.67,
+      "price": 3631.0,
+      "change": 0.66,
       "type": "commodity"
     },
     {
       "symbol": "SILVER",
       "name": "Silver/oz",
-      "price": 42.03,
-      "change": 2.57,
+      "price": 42.025,
+      "change": 2.56,
       "type": "commodity"
     },
     {
@@ -129,17 +129,17 @@
     {
       "symbol": "CL",
       "name": "WTI Crude",
-      "price": 81.48,
-      "change": -3.39,
+      "price": 81.5,
+      "change": -3.37,
       "type": "commodity"
     },
     {
       "symbol": "USDAUD",
       "name": "USD/AUD",
-      "price": 1.5369,
-      "change": -0.2,
+      "price": 1.5367,
+      "change": -0.21,
       "type": "forex"
     }
   ],
-  "lastUpdated": "2026-12-24T07:30:12.931975"
+  "lastUpdated": "2026-12-24T07:35:12.839275"
 }
