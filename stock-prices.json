@@ -94,8 +94,8 @@
     {
       "symbol": "SPX",
       "name": "S&P 500",
-      "price": 7349.16,
-      "change": 0,
+      "price": 7318.07,
+      "change": -0.42,
       "type": "index"
     },
     {
@@ -108,38 +108,38 @@
     {
       "symbol": "GOLD",
       "name": "Gold/oz",
-      "price": 3617.2,
-      "change": 0.27,
+      "price": 3621.3,
+      "change": 0.39,
       "type": "commodity"
     },
     {
       "symbol": "SILVER",
       "name": "Silver/oz",
-      "price": 41.37,
-      "change": 0.96,
+      "price": 41.445,
+      "change": 1.14,
       "type": "commodity"
     },
     {
       "symbol": "BZ",
       "name": "Brent Crude",
-      "price": 89.65,
-      "change": -4.53,
+      "price": 89.38,
+      "change": -4.81,
       "type": "commodity"
     },
     {
       "symbol": "CL",
       "name": "WTI Crude",
-      "price": 82.88,
-      "change": -1.73,
+      "price": 82.66,
+      "change": -1.99,
       "type": "commodity"
     },
     {
       "symbol": "USDAUD",
       "name": "USD/AUD",
-      "price": 1.5396,
-      "change": -0.02,
+      "price": 1.5393,
+      "change": -0.04,
       "type": "forex"
     }
   ],
-  "lastUpdated": "2026-12-23T19:50:12.927803"
+  "lastUpdated": "2026-12-23T19:55:12.226352"
 }
