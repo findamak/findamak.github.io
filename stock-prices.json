@@ -31,36 +31,36 @@
     {
       "symbol": "VBTC.AX",
       "name": "Vaneck Bitcoin ETF",
-      "price": 14.66,
+      "price": 14.6,
       "change": 0,
       "type": "stock"
     },
     {
       "symbol": "VAS.AX",
       "name": "Vanguard Australian Shares Index ETF",
-      "price": 111.32,
-      "change": 0,
+      "price": 111.9,
+      "change": 0.52,
       "type": "stock"
     },
     {
       "symbol": "VEU.AX",
       "name": "Vanguard FTSE All-world ex-US ETF",
-      "price": 116.85,
-      "change": 0,
+      "price": 117.59,
+      "change": 0.63,
       "type": "stock"
     },
     {
       "symbol": "IVV.AX",
       "name": "iShares S&P 500 ETF",
-      "price": 75.73,
-      "change": 0.99,
+      "price": 75.7,
+      "change": 0.95,
       "type": "stock"
     },
     {
       "symbol": "NDQ.AX",
       "name": "BetaShares NASDAQ 100 ETF",
-      "price": 62.49,
-      "change": 0,
+      "price": 62.43,
+      "change": 1.63,
       "type": "stock"
     },
     {
@@ -108,38 +108,38 @@
     {
       "symbol": "GOLD",
       "name": "Gold/oz",
-      "price": 3639.8,
-      "change": 0.9,
+      "price": 3642.8999,
+      "change": 0.99,
       "type": "commodity"
     },
     {
       "symbol": "SILVER",
       "name": "Silver/oz",
-      "price": 42.3,
-      "change": 3.23,
+      "price": 42.4,
+      "change": 3.47,
       "type": "commodity"
     },
     {
       "symbol": "BZ",
       "name": "Brent Crude",
-      "price": 88.28,
-      "change": -5.99,
+      "price": 88.33,
+      "change": -5.93,
       "type": "commodity"
     },
     {
       "symbol": "CL",
       "name": "WTI Crude",
-      "price": 81.24,
-      "change": -3.68,
+      "price": 81.22,
+      "change": -3.7,
       "type": "commodity"
     },
     {
       "symbol": "USDAUD",
       "name": "USD/AUD",
-      "price": 1.5371,
-      "change": -0.19,
+      "price": 1.5372,
+      "change": -0.18,
       "type": "forex"
     }
   ],
-  "lastUpdated": "2026-12-24T10:20:13.360484"
+  "lastUpdated": "2026-12-24T10:25:13.298627"
 }
