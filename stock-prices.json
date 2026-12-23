@@ -25,42 +25,42 @@
       "symbol": "IBTC.XA",
       "name": "Monochrome Bitcoin ETF",
       "price": 7.26,
-      "change": 0,
+      "change": 3.42,
       "type": "stock"
     },
     {
       "symbol": "VBTC.AX",
       "name": "Vaneck Bitcoin ETF",
       "price": 14.66,
-      "change": 0,
+      "change": 3.53,
       "type": "stock"
     },
     {
       "symbol": "VAS.AX",
       "name": "Vanguard Australian Shares Index ETF",
       "price": 111.32,
-      "change": 0,
+      "change": 0.99,
       "type": "stock"
     },
     {
       "symbol": "VEU.AX",
       "name": "Vanguard FTSE All-world ex-US ETF",
       "price": 116.85,
-      "change": 0,
+      "change": -0.13,
       "type": "stock"
     },
     {
       "symbol": "IVV.AX",
       "name": "iShares S&P 500 ETF",
       "price": 74.99,
-      "change": 0,
+      "change": -0.58,
       "type": "stock"
     },
     {
       "symbol": "NDQ.AX",
       "name": "BetaShares NASDAQ 100 ETF",
       "price": 61.43,
-      "change": 0,
+      "change": -1.44,
       "type": "stock"
     },
     {
@@ -108,38 +108,38 @@
     {
       "symbol": "GOLD",
       "name": "Gold/oz",
-      "price": 3619.6001,
-      "change": 0.34,
+      "price": 3617.8,
+      "change": 0.29,
       "type": "commodity"
     },
     {
       "symbol": "SILVER",
       "name": "Silver/oz",
-      "price": 41.53,
-      "change": 1.35,
+      "price": 41.5,
+      "change": 1.28,
       "type": "commodity"
     },
     {
       "symbol": "BZ",
       "name": "Brent Crude",
-      "price": 88.94,
-      "change": -5.28,
+      "price": 88.82,
+      "change": -5.41,
       "type": "commodity"
     },
     {
       "symbol": "CL",
       "name": "WTI Crude",
-      "price": 82.19,
-      "change": -2.55,
+      "price": 82.15,
+      "change": -2.6,
       "type": "commodity"
     },
     {
       "symbol": "USDAUD",
       "name": "USD/AUD",
-      "price": 1.5394,
-      "change": -0.04,
+      "price": 1.5391,
+      "change": -0.06,
       "type": "forex"
     }
   ],
-  "lastUpdated": "2026-12-23T20:30:13.906580"
+  "lastUpdated": "2026-12-23T20:35:13.132123"
 }
