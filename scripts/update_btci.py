@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate BTCI/BITO ETF vs BTC/USD performance data for btci.html.
 
-Downloads BTCI and BITO ETF daily closes/distributions from Yahoo Finance and
+Uses issuer distributions, Yahoo Finance prices and fallback events, and
 BTC/USD daily closes from Bitstamp, aligns on common dates, normalizes all
 instruments to their first shared trading date, and writes a static JSON payload
 for GitHub Pages.
@@ -21,6 +21,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 import pandas as pd
+from bs4 import BeautifulSoup
 
 ETF_CONFIGS = {
     "btci": {
@@ -197,7 +198,7 @@ def compute_distribution_rows(
     symbol: str,
     limit: int = 24,
 ) -> list[dict[str, Any]]:
-    """Use Yahoo ex-dividend dates and prior-session market closes.
+    """Use supplied ex-dividend dates and prior-session market closes.
 
     Raw closes and distributions share the same split-adjusted basis; adjusted
     total-return closes must never be substituted for missing market prices.
@@ -230,6 +231,10 @@ def compute_distribution_rows(
             continue
         price_date = prior_dates[-1]
         close = close_lookup.get(price_date)
+        price_source = 'Yahoo Finance'
+        if close is None and prefix == 'bito':
+            close = yahoo_meta.get('issuer_prices', {}).get(price_date.isoformat())
+            price_source = 'ProShares'
         if close is None or close <= 0:
             continue
         annualized_distribution_pct = (float(amount) * 12.0 / close) * 100.0
@@ -239,7 +244,8 @@ def compute_distribution_rows(
                 "date": distribution_date.isoformat(),
                 "price_date": price_date.isoformat(),
                 "monthly_distribution_pct": _round(float(amount) / close * 100.0, 2),
-                "distribution": _round(amount, 4),
+                "distribution": _round(amount, 6),
+                "price_source": price_source,
                 "close": _round(close, 4),
                 "annualized_distribution_pct": _round(annualized_distribution_pct, 2),
             }
@@ -393,7 +399,86 @@ def merge_shares(history, record):
     return [by_date[key] for key in sorted(by_date)]
 
 
-def download_aum() -> dict[str, Any]:
+def neos_events(page):
+    events = {}
+    for table in BeautifulSoup(page, 'html.parser').select('table'):
+        headers = [c.get_text(strip=True) for c in table.select('tr')[0].select('th,td')] if table.select('tr') else []
+        if 'Ex-Div Date' not in headers or 'Amount ($)' not in headers:
+            continue
+        for tr in table.select('tr')[1:]:
+            cells = [c.get_text(strip=True) for c in tr.select('td')]
+            if len(cells) != len(headers):
+                continue
+            amount = cells[headers.index('Amount ($)')].lstrip('$')
+            if re.fullmatch(r'\d*\.\d+|\d+', amount) and float(amount) > 0:
+                day = datetime.strptime(cells[headers.index('Ex-Div Date')], '%m/%d/%Y')
+                events[day.date().isoformat()] = float(amount)
+    if not events:
+        raise ValueError('Missing NEOS distribution calendar')
+    return events
+
+
+def proshares_events(records):
+    # ProShares already restates historical per-share amounts for the reverse split.
+    return {date.fromisoformat(r['ExDate'][:10]).isoformat(): float(r['Dividend'])
+            for r in records if r['Symbol'] == 'BITO' and float(r.get('Dividend') or 0) > 0}
+
+
+def merged_rows(df, meta, prefix, events, previous, prices):
+    issuer = 'NEOS' if prefix == 'btci' else 'ProShares'
+    symbol = prefix.upper()
+    saved = {r['date']: r for r in previous if r['etf'] == symbol}
+    payouts = {}
+    for event in ((meta.get('events') or {}).get('dividends') or {}).values():
+        if event.get('date') and float(event.get('amount') or 0) > 0:
+            day = datetime.fromtimestamp(int(event['date']), timezone.utc).date().isoformat()
+            payouts[day] = (event['amount'], 'Yahoo Finance')
+    prices = dict(prices)
+    for day, row in saved.items():
+        if row.get('source') == issuer:
+            payouts[day] = (row['distribution'], issuer)
+        if row.get('price_source') == 'ProShares':
+            prices.setdefault(row['price_date'], row['close'])
+    payouts.update({day: (amount, issuer) for day, amount in events.items()})
+    dividends = {day: {'date': datetime.fromisoformat(day).replace(tzinfo=timezone.utc).timestamp(),
+                       'amount': pair[0]} for day, pair in payouts.items()}
+    enriched = dict(meta, events={'dividends': dividends}, issuer_prices=prices)
+    for row in compute_distribution_rows(df, enriched, prefix, symbol, len(dividends)):
+        row['source'] = payouts[row['date']][1]
+        saved[row['date']] = row
+    return [saved[day] for day in sorted(saved, reverse=True) if day >= '2024-10-17']
+
+
+def distribution_history(etf_data, pages, previous):
+    events = {'btci': {}, 'bito': {}}
+    prices = {}
+    try:
+        events['btci'] = neos_events(pages.get('btci', ''))
+    except ValueError as exc:
+        print(f'NEOS fallback: {exc}', file=sys.stderr)
+    page = BeautifulSoup(pages.get('bito', ''), 'html.parser')
+    stamp, price = page.select_one('#price-asOfDate'), page.select_one('#price-marketPrice')
+    if stamp and price:
+        try:
+            day = datetime.strptime(stamp.get_text(strip=True), 'as of %m/%d/%Y').date()
+            prices[day.isoformat()] = float(price.get_text(strip=True).lstrip('$'))
+        except ValueError:
+            print('Invalid ProShares market price', file=sys.stderr)
+    for year in range(2024, datetime.now(timezone.utc).year + 1):
+        url = f'https://www.proshares.com/api/distributionsummary/?fund=BITO&year={year}'
+        try:
+            response = subprocess.check_output(['curl', '-fsSL', '--max-time', '20', url], timeout=25)
+            events['bito'].update(proshares_events(json.loads(response)))
+        except (ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
+            print(f'ProShares {year} fallback: {exc}', file=sys.stderr)
+    rows = []
+    for prefix in events:
+        rows.extend(merged_rows(*etf_data[prefix], prefix, events[prefix], previous,
+                                prices if prefix == 'bito' else {}))
+    return sorted(rows, key=lambda row: (row['date'], row['etf']), reverse=True)
+
+
+def download_aum(pages=None) -> dict[str, Any]:
     """Failures remain unavailable without preventing price-data updates."""
     result = {}
     for prefix, url in AUM_SOURCES.items():
@@ -403,6 +488,8 @@ def download_aum() -> dict[str, Any]:
                 ['curl', '-fsSL', '--max-time', '30', url],
                 check=True, capture_output=True, text=True, timeout=35,
             ).stdout
+            if pages is not None:
+                pages[prefix] = page
             result[prefix] = {'usd': None, 'source': url,
                               'retrieved_at': datetime.now(timezone.utc).isoformat()}
             fields = {'usd': parse_net_assets}
@@ -427,9 +514,11 @@ def main() -> None:
     }
     btcusd_df = download_btcusd_history()
     payload = compute_payload(etf_data, btcusd_df)
-    payload['aum'] = download_aum()
+    pages = {}
+    payload['aum'] = download_aum(pages)
     # The committed snapshot is the archive. Never silently reset it on a read failure.
     previous = json.loads(OUTPUT_PATH.read_text()) if OUTPUT_PATH.exists() else {}
+    payload['distributions'] = distribution_history(etf_data, pages, previous.get('distributions', []))
     history = merge_shares(previous.get('shares_history', []), payload['aum']['btci'])
     prices = {row['date'].isoformat(): row.get('btci_raw_close')
               for _, row in etf_data['btci'][0].iterrows()}
