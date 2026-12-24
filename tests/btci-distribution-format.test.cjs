@@ -17,6 +17,10 @@ assert.match(elements.distributionTable.innerHTML, /<td>\$42\.12<\/td>/);
 assert.match(elements.distributionTable.innerHTML, /<td>\$12\.00<\/td>/);
 assert.match(html, /<th>Ex-dividend date<\/th>/);
 assert.match(html, /<th>Price date<\/th>/);
+for (const ticker of ['BTCI', 'BITO']) {
+  assert.ok(elements.distributionTable.innerHTML.includes(`<tr data-etf="${ticker}">`));
+  assert.ok(html.includes(`#distributionTable tr[data-etf="${ticker}"]`));
+}
 assert.equal(html.includes('<th>Monthly distribution yield</th>'), false);
 assert.match(elements.distributionTable.innerHTML, /30 Oct 2026/);
 assert.doesNotMatch(elements.distributionTable.innerHTML, /[+]1\.00%/);

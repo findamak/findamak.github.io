@@ -313,6 +313,11 @@
       .etf-flows { grid-template-columns: 1fr; }
     }
     #sharesChart { height:330px; width:100%; min-width:0; }
+    #distributionTable tr[data-etf="BTCI"] { background: rgba(56, 217, 198, 0.11); --stripe: var(--accent-2); }
+    #distributionTable tr[data-etf="BITO"] { background: rgba(255, 138, 61, 0.12); --stripe: #ff8a3d; }
+    #distributionTable tr[data-etf] td:first-child { box-shadow: inset 3px 0 var(--stripe); }
+    #distributionTable tr[data-etf] td:nth-child(2) { font-weight: 700; }
+    #distributionTable small { font-weight: 400; }
     #sharesChart table, #chart table { min-width:0; background:transparent; }
     #sharesChart td, #chart td { padding:0; border:none; }
     #sharesRanges { display:flex; flex-wrap:wrap; gap:6px; margin:14px 0; }
@@ -662,7 +667,7 @@
       }
       distributionCount.textContent = `${rows.length} distributions since October 2024. Each payout is shown separately, including multiple payouts in a month.`;
       distributionTable.innerHTML = rows.map(row => `
-        <tr>
+        <tr data-etf="${row.etf}">
           <td>${formatDate(row.date)}</td>
           <td>${row.etf}${row.source ? `<br><small>${row.source}</small>` : ''}</td>
           <td>${(row.etf === 'BITO' ? prosharesUsd : distributionUsd).format(row.distribution)}</td>
