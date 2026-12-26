@@ -6,7 +6,20 @@
 <meta name="referrer" content="no-referrer">
 <title>Karaoke links · Allan</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#fff8f4;background:#110f1d radial-gradient(ellipse at 75% 0,#341c46,transparent 55%) no-repeat;min-height:100vh;font:16px/1.5 system-ui,sans-serif}main{width:92%;max-width:840px;margin:auto;padding:28px 0 60px}header,.line,article{display:flex;align-items:center;justify-content:space-between;gap:12px}header{margin-bottom:32px}header b,.label{letter-spacing:.16em;font-size:12px;text-transform:uppercase;color:#ffd792}button,.action{font:inherit;font-weight:650;font-size:14px;border:1px solid #605471;border-radius:24px;padding:10px 17px;color:inherit;background:#282237;cursor:pointer;text-decoration:none;display:inline-block;white-space:nowrap}button:hover,.action:hover{border-color:#ffbcdb}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffe295;outline-offset:3px}button:disabled{opacity:.6}.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#552364,#982e65);border:1px solid #b25789;border-radius:26px;padding:clamp(22px,5vw,46px)}svg{position:absolute;width:41%;height:100%;right:-3%;top:0;z-index:-1}h1{font-size:clamp(42px,8vw,80px);letter-spacing:-.065em;line-height:1.05;margin:8px 0 14px}.hero p{max-width:66%;margin:0;color:#ffecf5}h2{font-size:22px;letter-spacing:-.03em;margin:0}.line{margin:34px 0 16px}#count{font-weight:400;color:#bcb0cb;font-size:15px}.panel,article{background:#211d30;border:1px solid #3e374d;border-radius:18px;padding:20px;margin:12px 0}article a{min-width:0;overflow-wrap:anywhere;color:inherit;text-decoration:none;font-size:18px;font-weight:650;flex:1}article a:hover{color:#ffaccf}small{display:block;color:#c8bed6;font-size:14px;font-weight:400}.num{color:#ffaccf;font:600 14px monospace}#status{text-align:center;color:#d4c8e1;padding:34px 12px}summary{cursor:pointer;font-weight:650;color:#ffbbda}label{display:block;margin:14px 0 6px;font-weight:600}input{display:block;width:100%;border-radius:10px;background:#110f1d;border:1px solid #675979;color:white;padding:12px;font:inherit}.action{background:#ffb6d6;color:#301328;border:none;margin-top:18px}#notice{color:#ffe095;overflow-wrap:anywhere}#notice:empty{margin:0}#status a,details a{color:#ffc2df}#fallback{width:100%}footer{margin-top:24px;color:#baafca;font-size:14px}footer a{color:inherit}@media(max-width:500px){article{gap:9px;padding:14px}.num{display:none}button{padding:10px 13px}.hero p{font-size:14px}header{margin-bottom:18px}.panel{padding:16px}}
+*{box-sizing:border-box}body{margin:0;color:#fff8f4;background:#110f1d radial-gradient(ellipse at 75% 0,#341c46,transparent 55%) no-repeat;min-height:100vh;font:16px/1.5 system-ui,sans-serif}main{width:92%;max-width:840px;margin:auto;padding:28px 0 60px}header,.line,article{display:flex;align-items:center;justify-content:space-between;gap:12px}header{margin-bottom:32px}header b,.label{letter-spacing:.16em;font-size:12px;text-transform:uppercase;color:#ffd792}button,.action{font:inherit;font-weight:650;font-size:14px;border:1px solid #605471;border-radius:24px;padding:10px 17px;color:inherit;background:#282237;cursor:pointer;text-decoration:none;display:inline-block;white-space:nowrap}button:hover,.action:hover{border-color:#ffbcdb}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffe295;outline-offset:3px}button:disabled{opacity:.6}.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#552364,#982e65);border:1px solid #b25789;border-radius:26px;padding:clamp(22px,5vw,46px)}svg{position:absolute;width:41%;height:100%;right:-3%;top:0;z-index:-1}h1{font-size:42px;font-size:clamp(42px,8vw,80px);letter-spacing:-.065em;line-height:1.05;margin:8px 0 14px}.hero p{max-width:66%;margin:0;color:#ffecf5}h2{font-size:22px;letter-spacing:-.03em;margin:0}.line{margin:34px 0 16px}#count{font-weight:400;color:#bcb0cb;font-size:15px}.panel,article{background:#211d30;border:1px solid #3e374d;border-radius:18px;padding:20px;margin:12px 0}article a{min-width:0;overflow-wrap:anywhere;color:inherit;text-decoration:none;font-size:18px;font-weight:650;flex:1}article a:hover{color:#ffaccf}small{display:block;color:#c8bed6;font-size:14px;font-weight:400}.num{color:#ffaccf;font:600 14px monospace}#status{text-align:center;color:#d4c8e1;padding:34px 12px}summary{cursor:pointer;font-weight:650;color:#ffbbda}label{display:block;margin:14px 0 6px;font-weight:600}input{display:block;width:100%;border-radius:10px;background:#110f... [truncated]
+/* Legacy iPad fallback: readable without grid, flex or clamp. */
+body{background-color:#110f1d;font-family:-apple-system,Helvetica,Arial,sans-serif}
+main,details,summary,footer{display:block}
+header,.line,article{display:block;overflow:hidden}
+header button,.line button{float:right}
+header b,.line h2{display:inline-block;line-height:44px}
+.hero{background-color:#692452;padding:26px}
+.hero svg{z-index:0;pointer-events:none}
+.hero p,.hero h1,.hero span{position:relative;z-index:1}
+article a{display:block;margin:0 100px 0 40px;word-wrap:break-word;min-height:46px}
+article .num{float:left;line-height:44px}article button{float:right}
+button{min-height:44px;font-family:inherit}
+@media(max-width:500px){article a{margin-left:0}.hero{padding:22px}}
 </style>
 </head>
 <body><main>
@@ -28,71 +41,127 @@
 </main>
 <script>
 'use strict';
-const el = id => document.getElementById(id);
-const prefix = '[Karaoke] ';
+function el(id) { return document.getElementById(id); }
+var prefix = '[Karaoke] ';
 function web(value) {
-  try {
-    const url = new URL(value);
-    if (/^https?:$/.test(url.protocol) && !url.username && !url.password) return url;
-  } catch (_) {}
-  return null;
+  var url = document.createElement('a');
+  value = value.trim();
+  if (!/^https?:\/\/[^\s\\/?#@]+(?:[/?#]|$)/i.test(value)) return null;
+  url.href = value;
+  if (!url.hostname || !/^https?:$/.test(url.protocol)) return null;
+  return url;
 }
 function entry(issue) {
-  if (issue.pull_request || issue.state !== 'open' || issue.user?.id !== 34997100 || !issue.title.startsWith(prefix)) return null;
-  const url = web((issue.body || '').split('\n')[0].trim());
-  return url && {url, name: issue.title.slice(prefix.length).trim() || url.hostname};
+  if (issue.pull_request || issue.state !== 'open' || !issue.user || issue.user.id !== 34997100 || issue.title.indexOf(prefix) !== 0) return null;
+  var url = web((issue.body || '').split('\n')[0]);
+  if (!url) return null;
+  return {href:url.href, name:issue.title.slice(prefix.length).trim() || url.hostname};
 }
-async function copy(text) {
-  el('fallback').style.display='none';
-  try { await navigator.clipboard.writeText(text); el('notice').textContent='Link copied.'; }
-  catch (_) { const input=el('fallback'); input.value=text; input.style.display='block'; input.select(); el('notice').textContent='Copy the selected address:'; input.scrollIntoView({block:'center'}); }
-}
-el('share').onclick = async () => {
-  const url = location.origin + location.pathname;
-  if (navigator.share) {
-    try { await navigator.share({title:'Karaoke links',url}); return; }
-    catch (err) { if (err.name==='AbortError') return; }
+function copy(text, button) {
+  var input = el('fallback');
+  function manual() {
+    input.value = text;
+    input.style.display = 'block';
+    input.focus();
+    input.select();
+    el('notice').textContent = 'Press and hold the address to copy it.';
+    input.scrollIntoView(false);
   }
-  copy(url);
-};
-function render(items) {
-  el('list').replaceChildren();
-  el('count').textContent = '('+items.length+')';
-  el('status').hidden=items.length>0;
-  el('status').textContent=items.length ? '' : 'No links yet. The first song is yours, Allan.';
-  items.forEach(({url,name},i) => {
-    const row=document.createElement('article'), num=document.createElement('span'), a=document.createElement('a'), host=document.createElement('small'), btn=document.createElement('button');
-    num.className='num'; num.textContent=String(i+1).padStart(2,'0');
-    a.href=url.href; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent=name+' ↗';
-    host.textContent=url.hostname; a.append(host);
-    btn.textContent='Copy link'; btn.setAttribute('aria-label','Copy link: '+name);
-    btn.onclick=async () => { await copy(url.href); if(el('fallback').style.display==='none'){btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy link',1800);} };
-    row.append(num,a,btn); el('list').append(row);
-  });
-}
-async function load() {
-  el('refresh').disabled=true;
-  try {
-    const items=[];
-    for(let page=1;;page++) {
-      const res=await fetch('https://api.github.com/repos/findamak/findamak.github.io/issues?creator=findamak&state=open&sort=created&direction=desc&per_page=100&page='+page,{cache:'no-store'});
-      if(!res.ok) throw Error('GitHub unavailable');
-      const issues=await res.json();
-      items.push(...issues.map(entry).filter(Boolean));
-      if(issues.length<100) break;
+  input.style.display = 'none';
+  if (!navigator.clipboard || !navigator.clipboard.writeText) { manual(); return; }
+  navigator.clipboard.writeText(text).then(function () {
+    el('notice').textContent = 'Link copied.';
+    if (button) {
+      button.textContent = 'Copied';
+      setTimeout(function () { button.textContent = 'Copy link'; },1800);
     }
-    render(items);
-  } catch (_) {
-    el('status').hidden=false; el('status').textContent='Could not refresh. Try again later or use “View posts on GitHub” below.';
-  } finally {el('refresh').disabled=false;}
+  }, manual);
 }
-el('refresh').onclick=load;
-el('url').oninput=()=>el('url').setCustomValidity('');
-el('post').onsubmit=e=>{
-  const url=web(el('url').value);
-  if(!url){e.preventDefault();el('url').setCustomValidity('Enter an HTTP or HTTPS address without login details.');el('url').reportValidity();return;}
-  el('title').value=prefix+(el('name').value.trim() || url.hostname);
-  el('body').value=url.href;
+el('share').onclick = function () {
+  var url = location.protocol + '//' + location.host + location.pathname;
+  if (!navigator.share) { copy(url); return; }
+  navigator.share({title:'Karaoke links',url:url}).then(null, function (err) {
+    if (err.name !== 'AbortError') copy(url);
+  });
 };
+function addRow(item, index) {
+  var a = web(item.href);
+  if (!a) return;
+  var row = document.createElement('article');
+  var num = document.createElement('span');
+  var host = document.createElement('small');
+  var btn = document.createElement('button');
+  num.className = 'num';
+  num.textContent = (index < 10 ? '0' : '') + index;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  a.textContent = item.name;
+  host.textContent = a.hostname + (item.name === a.hostname ? a.pathname : '');
+  a.appendChild(host);
+  btn.textContent = 'Copy link';
+  btn.setAttribute('aria-label','Copy link: ' + item.name);
+  btn.onclick = function () { copy(a.href,btn); };
+  row.appendChild(num);
+  row.appendChild(btn);
+  row.appendChild(a);
+  el('list').appendChild(row);
+}
+function render(items) {
+  var i;
+  el('list').innerHTML = '';
+  el('count').textContent = '(' + items.length + ')';
+  el('status').style.display = items.length ? 'none' : 'block';
+  el('status').textContent = items.length ? '' : 'No links yet. The first song is yours, Allan.';
+  for (i=0; i<items.length; i++) addRow(items[i],i+1);
+}
+function load() {
+  var items = [];
+  el('refresh').disabled = true;
+  function failed() {
+    el('refresh').disabled = false;
+    el('status').style.display = 'block';
+    el('status').textContent = el('list').firstChild ? 'Showing the last saved list. Refresh to try again.' : 'Could not load links. Tap Refresh or use the GitHub link below.';
+  }
+  function requestPage(page) {
+    var req = new XMLHttpRequest();
+    req.open('GET','https://api.github.com/repos/findamak/findamak.github.io/issues?creator=findamak&state=open&sort=created&direction=desc&per_page=100&page=' + page + '&_=' + new Date().getTime(),true);
+    req.timeout = 20000;
+    req.onerror = req.ontimeout = failed;
+    req.onload = function () {
+      var issues,i,item;
+      if (req.status !== 200) { failed(); return; }
+      try {
+        issues = JSON.parse(req.responseText);
+        for (i=0; i<issues.length; i++) {
+          item = entry(issues[i]);
+          if (item) items.push(item);
+        }
+      } catch (err) { failed(); return; }
+      if (issues.length === 100) { requestPage(page+1); return; }
+      render(items);
+      el('refresh').disabled = false;
+      try { localStorage.setItem('karaoke.v1',JSON.stringify(items)); } catch (err) {}
+    };
+    req.send(null);
+  }
+  requestPage(1);
+}
+el('refresh').onclick = load;
+el('url').oninput = function () { this.setCustomValidity(''); };
+el('post').onsubmit = function () {
+  var url = web(el('url').value);
+  if (!url) {
+    el('notice').textContent = 'Enter an HTTP or HTTPS address without login details.';
+    el('url').focus();
+    return false;
+  }
+  el('title').value = prefix + (el('name').value.trim() || url.hostname);
+  el('body').value = url.href;
+  return true;
+};
+try {
+  var saved = JSON.parse(localStorage.getItem('karaoke.v1'));
+  if (saved && saved.length) render(saved);
+} catch (err) {}
 load();
 </script></body></html>
