@@ -20,6 +20,10 @@ article a{display:block;margin:0 100px 0 40px;word-wrap:break-word;min-height:46
 article .num{float:left;line-height:44px}article button{float:right}
 button{min-height:44px;font-family:inherit}
 @media(max-width:500px){article a{margin-left:0}.hero{padding:22px}}
+article a { padding: 4px 0; color: #ffcee5; }
+article a .link-title { text-decoration: underline; }
+article a .open-tab { display: inline-block; margin-top: 9px; padding: 11px 15px; border-radius: 22px; background: #ffb6d6; color: #301328; font-size: 14px; line-height: 22px; }
+article a:hover .open-tab, article a:focus .open-tab { background: #ffd792; }
 </style>
 </head>
 <body><main>
@@ -95,9 +99,16 @@ function addRow(item, index) {
   num.textContent = (index < 10 ? '0' : '') + index;
   a.target = '_blank';
   a.rel = 'noopener noreferrer';
-  a.textContent = item.name;
+  var title = document.createElement('span');
+  var openTab = document.createElement('span');
+  title.className = 'link-title';
+  title.textContent = item.name;
+  a.appendChild(title);
+  openTab.className = 'open-tab';
+  openTab.textContent = 'Open in new tab';
   host.textContent = a.hostname + (item.name === a.hostname ? a.pathname : '');
   a.appendChild(host);
+  a.appendChild(openTab);
   btn.textContent = 'Copy link';
   btn.setAttribute('aria-label','Copy link: ' + item.name);
   btn.onclick = function () { copy(a.href,btn); };
