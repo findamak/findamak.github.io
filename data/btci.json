@@ -17,7 +17,7 @@
     "btcusd": "Bitstamp"
   },
   "comparison_symbol": "BTC/USD",
-  "updated_at": "2026-12-25T05:00:05+00:00",
+  "updated_at": "2026-12-26T01:00:04+00:00",
   "base_date": "2024-10-17",
   "latest": {
     "date": "2026-12-24",
@@ -793,7 +793,7 @@
       "bito_close": 19.6621,
       "btcusd_close": 67818.0,
       "btci_return_pct": -0.54,
-      "bito_return_pct": 0.34,
+      "bito_return_pct": 0.33,
       "btcusd_return_pct": 0.63,
       "relative_return_pct": -1.17,
       "btci_relative_return_pct": -1.17,
@@ -832,7 +832,7 @@
       "bito_close": 22.4292,
       "btcusd_close": 75921.0,
       "btci_return_pct": 11.48,
-      "bito_return_pct": 14.46,
+      "bito_return_pct": 14.45,
       "btcusd_return_pct": 12.66,
       "relative_return_pct": -1.18,
       "btci_relative_return_pct": -1.18,
@@ -1101,7 +1101,7 @@
     },
     {
       "date": "2024-12-09",
-      "btci_close": 35.8104,
+      "btci_close": 35.8105,
       "bito_close": 27.8751,
       "btcusd_close": 97468.0,
       "btci_return_pct": 31.64,
@@ -1296,7 +1296,7 @@
     },
     {
       "date": "2024-12-31",
-      "btci_close": 34.8864,
+      "btci_close": 34.8865,
       "bito_close": 26.9095,
       "btcusd_close": 93381.0,
       "btci_return_pct": 28.24,
@@ -1374,7 +1374,7 @@
     },
     {
       "date": "2025-01-10",
-      "btci_close": 35.781,
+      "btci_close": 35.7811,
       "bito_close": 27.2284,
       "btcusd_close": 94702.0,
       "btci_return_pct": 31.53,
@@ -1383,7 +1383,7 @@
       "relative_return_pct": -8.99,
       "btci_relative_return_pct": -8.99,
       "bito_relative_return_pct": -1.58,
-      "btci_vs_bito_return_pct": -7.42
+      "btci_vs_bito_return_pct": -7.41
     },
     {
       "date": "2025-01-13",
@@ -1434,7 +1434,7 @@
       "btcusd_return_pct": 48.35,
       "relative_return_pct": -10.75,
       "btci_relative_return_pct": -10.75,
-      "bito_relative_return_pct": -1.2,
+      "bito_relative_return_pct": -1.21,
       "btci_vs_bito_return_pct": -9.55
     },
     {
@@ -1603,7 +1603,7 @@
       "btcusd_return_pct": 43.36,
       "relative_return_pct": -7.77,
       "btci_relative_return_pct": -7.77,
-      "bito_relative_return_pct": -1.1,
+      "bito_relative_return_pct": -1.11,
       "btci_vs_bito_return_pct": -6.66
     },
     {
@@ -1713,7 +1713,7 @@
     {
       "date": "2025-02-19",
       "btci_close": 36.5927,
-      "bito_close": 27.4105,
+      "bito_close": 27.4106,
       "btcusd_close": 96642.0,
       "btci_return_pct": 34.51,
       "bito_return_pct": 39.87,
@@ -1778,7 +1778,7 @@
     {
       "date": "2025-02-26",
       "btci_close": 32.0733,
-      "bito_close": 24.0333,
+      "bito_close": 24.0334,
       "btcusd_close": 84071.0,
       "btci_return_pct": 17.9,
       "bito_return_pct": 22.64,
@@ -1816,7 +1816,7 @@
     },
     {
       "date": "2025-03-03",
-      "btci_close": 32.5886,
+      "btci_close": 32.5887,
       "bito_close": 24.4938,
       "btcusd_close": 86160.0,
       "btci_return_pct": 19.8,
@@ -1859,7 +1859,7 @@
       "bito_close": 25.3353,
       "btcusd_close": 89918.0,
       "btci_return_pct": 23.26,
-      "bito_return_pct": 29.29,
+      "bito_return_pct": 29.28,
       "btcusd_return_pct": 33.43,
       "relative_return_pct": -10.16,
       "btci_relative_return_pct": -10.16,
@@ -1980,7 +1980,7 @@
       "btcusd_return_pct": 28.9,
       "relative_return_pct": -8.9,
       "btci_relative_return_pct": -8.9,
-      "bito_relative_return_pct": -5.01,
+      "bito_relative_return_pct": -5.02,
       "btci_vs_bito_return_pct": -3.88
     },
     {
@@ -1999,7 +1999,7 @@
     {
       "date": "2025-03-21",
       "btci_close": 32.1975,
-      "bito_close": 23.8308,
+      "bito_close": 23.8307,
       "btcusd_close": 84061.0,
       "btci_return_pct": 18.36,
       "bito_return_pct": 21.61,
@@ -2024,7 +2024,7 @@
     },
     {
       "date": "2025-03-25",
-      "btci_close": 33.8179,
+      "btci_close": 33.818,
       "bito_close": 25.0293,
       "btcusd_close": 87436.0,
       "btci_return_pct": 24.31,
@@ -2254,7 +2254,7 @@
       "relative_return_pct": -5.62,
       "btci_relative_return_pct": -5.62,
       "bito_relative_return_pct": -3.2,
-      "btci_vs_bito_return_pct": -2.42
+      "btci_vs_bito_return_pct": -2.41
     },
     {
       "date": "2025-04-21",
@@ -2370,7 +2370,7 @@
       "btcusd_return_pct": 43.24,
       "relative_return_pct": -8.88,
       "btci_relative_return_pct": -8.88,
-      "bito_relative_return_pct": -3.99,
+      "bito_relative_return_pct": -4.0,
       "btci_vs_bito_return_pct": -4.88
     },
     {
@@ -2479,7 +2479,7 @@
     },
     {
       "date": "2025-05-14",
-      "btci_close": 38.8197,
+      "btci_close": 38.8198,
       "bito_close": 29.1053,
       "btcusd_close": 103531.0,
       "btci_return_pct": 42.7,
@@ -2496,7 +2496,7 @@
       "bito_close": 29.092,
       "btcusd_close": 103793.0,
       "btci_return_pct": 42.68,
-      "bito_return_pct": 48.46,
+      "bito_return_pct": 48.45,
       "btcusd_return_pct": 54.01,
       "relative_return_pct": -11.34,
       "btci_relative_return_pct": -11.34,
@@ -2561,7 +2561,7 @@
       "bito_close": 31.3103,
       "btcusd_close": 111743.0,
       "btci_return_pct": 50.24,
-      "bito_return_pct": 59.78,
+      "bito_return_pct": 59.77,
       "btcusd_return_pct": 65.81,
       "relative_return_pct": -15.57,
       "btci_relative_return_pct": -15.57,
@@ -2570,7 +2570,7 @@
     },
     {
       "date": "2025-05-23",
-      "btci_close": 40.364,
+      "btci_close": 40.3641,
       "bito_close": 30.5887,
       "btcusd_close": 107329.0,
       "btci_return_pct": 48.38,
@@ -2883,7 +2883,7 @@
     {
       "date": "2025-06-30",
       "btci_close": 40.8261,
-      "bito_close": 30.1084,
+      "bito_close": 30.1083,
       "btcusd_close": 107179.0,
       "btci_return_pct": 50.08,
       "bito_return_pct": 53.64,
@@ -2927,8 +2927,8 @@
       "btci_return_pct": 52.04,
       "bito_return_pct": 56.14,
       "btcusd_return_pct": 62.7,
-      "relative_return_pct": -10.67,
-      "btci_relative_return_pct": -10.67,
+      "relative_return_pct": -10.66,
+      "btci_relative_return_pct": -10.66,
       "bito_relative_return_pct": -6.56,
       "btci_vs_bito_return_pct": -4.1
     },
@@ -2999,7 +2999,7 @@
     },
     {
       "date": "2025-07-14",
-      "btci_close": 44.5052,
+      "btci_close": 44.5053,
       "bito_close": 33.4731,
       "btcusd_close": 119879.0,
       "btci_return_pct": 63.6,
@@ -3091,7 +3091,7 @@
     {
       "date": "2025-07-23",
       "btci_close": 44.2899,
-      "bito_close": 33.052,
+      "bito_close": 33.0519,
       "btcusd_close": 118813.0,
       "btci_return_pct": 62.81,
       "bito_return_pct": 68.66,
@@ -3104,7 +3104,7 @@
     {
       "date": "2025-07-24",
       "btci_close": 44.5418,
-      "bito_close": 33.1827,
+      "bito_close": 33.1826,
       "btcusd_close": 118347.0,
       "btci_return_pct": 63.73,
       "bito_return_pct": 69.33,
@@ -3181,7 +3181,7 @@
     },
     {
       "date": "2025-08-01",
-      "btci_close": 42.8625,
+      "btci_close": 42.8626,
       "bito_close": 31.4684,
       "btcusd_close": 113243.0,
       "btci_return_pct": 57.56,
@@ -3255,7 +3255,7 @@
       "relative_return_pct": -11.04,
       "btci_relative_return_pct": -11.04,
       "bito_relative_return_pct": -7.93,
-      "btci_vs_bito_return_pct": -3.12
+      "btci_vs_bito_return_pct": -3.11
     },
     {
       "date": "2025-08-11",
@@ -3351,7 +3351,7 @@
     {
       "date": "2025-08-20",
       "btci_close": 43.4213,
-      "bito_close": 31.7448,
+      "bito_close": 31.7447,
       "btcusd_close": 114263.0,
       "btci_return_pct": 59.62,
       "bito_return_pct": 61.99,
@@ -3603,8 +3603,8 @@
       "btci_return_pct": 61.09,
       "bito_return_pct": 63.15,
       "btcusd_return_pct": 72.84,
-      "relative_return_pct": -11.75,
-      "btci_relative_return_pct": -11.75,
+      "relative_return_pct": -11.74,
+      "btci_relative_return_pct": -11.74,
       "bito_relative_return_pct": -9.69,
       "btci_vs_bito_return_pct": -2.06
     },
@@ -3623,7 +3623,7 @@
     },
     {
       "date": "2025-09-19",
-      "btci_close": 43.7078,
+      "btci_close": 43.7077,
       "bito_close": 31.8431,
       "btcusd_close": 115702.0,
       "btci_return_pct": 60.67,
@@ -3632,7 +3632,7 @@
       "relative_return_pct": -11.02,
       "btci_relative_return_pct": -11.02,
       "bito_relative_return_pct": -9.19,
-      "btci_vs_bito_return_pct": -1.83
+      "btci_vs_bito_return_pct": -1.82
     },
     {
       "date": "2025-09-22",
@@ -3910,7 +3910,7 @@
     {
       "date": "2025-10-21",
       "btci_close": 42.7309,
-      "bito_close": 30.7772,
+      "bito_close": 30.7773,
       "btcusd_close": 108372.0,
       "btci_return_pct": 57.08,
       "bito_return_pct": 57.05,
@@ -3991,7 +3991,7 @@
       "bito_close": 30.3932,
       "btcusd_close": 110038.0,
       "btci_return_pct": 56.28,
-      "bito_return_pct": 55.1,
+      "bito_return_pct": 55.09,
       "btcusd_return_pct": 63.28,
       "relative_return_pct": -7.0,
       "btci_relative_return_pct": -7.0,
@@ -4130,7 +4130,7 @@
     },
     {
       "date": "2025-11-13",
-      "btci_close": 38.0322,
+      "btci_close": 38.0321,
       "bito_close": 26.8621,
       "btcusd_close": 99618.0,
       "btci_return_pct": 39.81,
@@ -4403,7 +4403,7 @@
     },
     {
       "date": "2025-12-15",
-      "btci_close": 33.804,
+      "btci_close": 33.8039,
       "bito_close": 23.4692,
       "btcusd_close": 86412.0,
       "btci_return_pct": 24.26,
@@ -4419,7 +4419,7 @@
       "btci_close": 34.5092,
       "bito_close": 23.9508,
       "btcusd_close": 87843.0,
-      "btci_return_pct": 26.85,
+      "btci_return_pct": 26.86,
       "bito_return_pct": 22.22,
       "btcusd_return_pct": 30.35,
       "relative_return_pct": -3.49,
@@ -4429,7 +4429,7 @@
     },
     {
       "date": "2025-12-17",
-      "btci_close": 33.827,
+      "btci_close": 33.8269,
       "bito_close": 23.4692,
       "btcusd_close": 86215.0,
       "btci_return_pct": 24.35,
@@ -4507,7 +4507,7 @@
     },
     {
       "date": "2025-12-26",
-      "btci_close": 34.5301,
+      "btci_close": 34.5302,
       "bito_close": 23.8989,
       "btcusd_close": 87296.0,
       "btci_return_pct": 26.93,
@@ -4871,7 +4871,7 @@
     },
     {
       "date": "2026-02-06",
-      "btci_close": 28.2929,
+      "btci_close": 28.293,
       "bito_close": 19.0608,
       "btcusd_close": 70531.0,
       "btci_return_pct": 4.0,
@@ -5056,7 +5056,7 @@
       "btci_close": 26.4841,
       "bito_close": 17.8216,
       "btcusd_close": 65868.0,
-      "btci_return_pct": -2.65,
+      "btci_return_pct": -2.64,
       "bito_return_pct": -9.06,
       "btcusd_return_pct": -2.26,
       "relative_return_pct": -0.38,
@@ -5191,7 +5191,7 @@
       "btcusd_return_pct": 5.28,
       "relative_return_pct": -1.17,
       "btci_relative_return_pct": -1.17,
-      "bito_relative_return_pct": -6.75,
+      "bito_relative_return_pct": -6.76,
       "btci_vs_bito_return_pct": 5.59
     },
     {
@@ -5990,7 +5990,7 @@
     {
       "date": "2026-06-11",
       "btci_close": 26.0194,
-      "bito_close": 17.0826,
+      "bito_close": 17.0827,
       "btcusd_close": 63558.21,
       "btci_return_pct": -4.35,
       "bito_return_pct": -12.83,
@@ -6029,7 +6029,7 @@
     {
       "date": "2026-06-16",
       "btci_close": 26.8213,
-      "bito_close": 17.6362,
+      "bito_close": 17.6363,
       "btcusd_close": 65612.86,
       "btci_return_pct": -1.41,
       "bito_return_pct": -10.0,
@@ -6335,7 +6335,7 @@
       "btcusd_return_pct": -1.3,
       "relative_return_pct": -0.6,
       "btci_relative_return_pct": -0.6,
-      "bito_relative_return_pct": -7.68,
+      "bito_relative_return_pct": -7.69,
       "btci_vs_bito_return_pct": 7.08
     },
     {
@@ -6583,7 +6583,7 @@
       "relative_return_pct": 0.65,
       "btci_relative_return_pct": 0.65,
       "bito_relative_return_pct": -7.76,
-      "btci_vs_bito_return_pct": 8.4
+      "btci_vs_bito_return_pct": 8.41
     },
     {
       "date": "2026-08-18",
@@ -6606,8 +6606,8 @@
       "btci_return_pct": 1.45,
       "bito_return_pct": -6.4,
       "btcusd_return_pct": 2.83,
-      "relative_return_pct": -1.38,
-      "btci_relative_return_pct": -1.38,
+      "relative_return_pct": -1.37,
+      "btci_relative_return_pct": -1.37,
       "bito_relative_return_pct": -9.23,
       "btci_vs_bito_return_pct": 7.86
     },
@@ -6630,7 +6630,7 @@
       "bito_close": 20.642,
       "btcusd_close": 78325.11,
       "btci_return_pct": 10.16,
-      "bito_return_pct": 5.34,
+      "bito_return_pct": 5.33,
       "btcusd_return_pct": 16.22,
       "relative_return_pct": -6.06,
       "btci_relative_return_pct": -6.06,
@@ -6835,7 +6835,7 @@
     {
       "date": "2026-09-15",
       "btci_close": 29.603,
-      "bito_close": 20.3061,
+      "bito_close": 20.306,
       "btcusd_close": 75577.29,
       "btci_return_pct": 8.82,
       "bito_return_pct": 3.62,
@@ -7194,7 +7194,7 @@
       "relative_return_pct": -4.43,
       "btci_relative_return_pct": -4.43,
       "bito_relative_return_pct": -10.49,
-      "btci_vs_bito_return_pct": 6.06
+      "btci_vs_bito_return_pct": 6.07
     },
     {
       "date": "2026-10-23",
@@ -7329,7 +7329,7 @@
     {
       "date": "2026-11-06",
       "btci_close": 29.5061,
-      "bito_close": 20.0682,
+      "bito_close": 20.0681,
       "btcusd_close": 75746.53,
       "btci_return_pct": 8.46,
       "bito_return_pct": 2.41,
@@ -7771,16 +7771,16 @@
   ],
   "aum": {
     "btci": {
-      "usd": 778379353,
+      "usd": 816672321,
       "source": "https://neosfunds.com/btci/",
-      "retrieved_at": "2026-12-25T05:00:06.354197+00:00",
-      "as_of": "2026-12-23",
-      "shares_outstanding": 42730000
+      "retrieved_at": "2026-12-26T01:00:04.948311+00:00",
+      "as_of": "2026-12-24",
+      "shares_outstanding": 42500000
     },
     "bito": {
       "usd": 929223950,
       "source": "https://www.proshares.com/our-etfs/strategic/bito",
-      "retrieved_at": "2026-12-25T05:00:07.728262+00:00"
+      "retrieved_at": "2026-12-26T01:00:06.135294+00:00"
     }
   },
   "shares_history": [
@@ -8581,6 +8581,12 @@
       "shares": 42730000,
       "source": "NEOS",
       "price": 18.31
+    },
+    {
+      "date": "2026-12-24",
+      "shares": 42500000,
+      "source": "NEOS",
+      "price": 19.25
     }
   ]
 }
