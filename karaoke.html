@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Karaoke links · Allan</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff8f4;background:#110f1d radial-gradient(ellipse at 75% 0,#341c46,transparent 55%) no-repeat;min-height:100vh;font:16px/1.5 system-ui,sans-serif}main{width:92%;max-width:840px;margin:auto;padding:28px 0 60px}header,.line,article{display:flex;align-items:center;justify-content:space-between;gap:12px}header{margin-bottom:32px}header b,.label{letter-spacing:.16em;font-size:12px;text-transform:uppercase;color:#ffd792}button,.action{font:inherit;font-weight:650;font-size:14px;border:1px solid #605471;border-radius:24px;padding:10px 17px;color:inherit;background:#282237;cursor:pointer;text-decoration:none;display:inline-block;white-space:nowrap}button:hover,.action:hover{border-color:#ffbcdb}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffe295;outline-offset:3px}button:disabled{opacity:.6}.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#552364,#982e65);border:1px solid #b25789;border-radius:26px;padding:clamp(22px,5vw,46px)}svg{position:absolute;width:41%;height:100%;right:-3%;top:0;z-index:-1}h1{font-size:clamp(42px,8vw,80px);letter-spacing:-.065em;line-height:1.05;margin:8px 0 14px}.hero p{max-width:66%;margin:0;color:#ffecf5}h2{font-size:22px;letter-spacing:-.03em;margin:0}.line{margin:34px 0 16px}#count{font-weight:400;color:#bcb0cb;font-size:15px}.panel,article{background:#211d30;border:1px solid #3e374d;border-radius:18px;padding:20px;margin:12px 0}article a{min-width:0;overflow-wrap:anywhere;color:inherit;text-decoration:none;font-size:18px;font-weight:650;flex:1}article a:hover{color:#ffaccf}small{display:block;color:#c8bed6;font-size:14px;font-weight:400}.num{color:#ffaccf;font:600 14px monospace}#status{text-align:center;color:#d4c8e1;padding:34px 12px}summary{cursor:pointer;font-weight:650;color:#ffbbda}label{display:block;margin:14px 0 6px;font-weight:600}input{display:block;width:100%;border-radius:10px;background:#110f1d;border:1px solid #675979;color:white;padding:12px;font:inherit}.action{background:#ffb6d6;color:#301328;border:none;margin-top:18px}#notice{color:#ffe095;overflow-wrap:anywhere}#notice:empty{margin:0}#status a,details a{color:#ffc2df}#fallback{width:100%}footer{margin-top:24px;color:#baafca;font-size:14px}footer a{color:inherit}@media(max-width:500px){article{gap:9px;padding:14px}.num{display:none}button{padding:10px 13px}.hero p{font-size:14px}header{margin-bottom:18px}.panel{padding:16px}}
+</style>
+</head>
+<body><main>
+<header><b>Allan / Karaoke</b><button id="share">Share board</button></header>
+<div class="hero"><span class="label">Open mic</span><h1>Karaoke</h1><p>Pick a link, grab the mic and sing along.</p>
+<svg viewBox="0 0 300 260" aria-hidden="true"><g fill="none" stroke="#ffd497"><circle cx="155" cy="132" r="121" opacity=".2"/><circle cx="155" cy="132" r="101" opacity=".4"/><g transform="rotate(38 155 130)" stroke-width="6"><path d="M155 206Q152 264 226 226T324 210"/><path d="M132 110L143 207H167L178 110Z" fill="#291836"/><circle cx="155" cy="76" r="45" fill="#ffafd3"/><path d="M110 76H200M119 54H191M119 98H191M155 32V120M135 36Q114 76 135 116M175 36Q196 76 175 116" stroke="#612453" stroke-width="4"/><path d="M155 140V160"/></g><path d="M51 66V34M35 50H67M242 173V133M222 153H262" stroke-width="5"/></g></svg></div>
+<p id="notice" role="status"></p><input id="fallback" aria-label="Copy this address" style="display:none" readonly>
+<div class="line"><h2>Shared links <span id="count"></span></h2><button id="refresh">Refresh</button></div>
+<div id="status" class="panel" role="status">Loading links…</div><div id="list"></div>
+<details class="panel" id="add"><summary>+ Add a link · Allan only</summary>
+<p>These links are public. Only posts from the <strong>findamak</strong> GitHub account appear here. Don’t post private or sign-in links.</p>
+<form id="post" target="_blank" rel="noopener noreferrer" method="get" action="https://github.com/findamak/findamak.github.io/issues/new">
+<label for="url">Web address</label><input id="url" type="url" placeholder="https://…" required maxlength="1800" autocomplete="off">
+<label for="name">Title (optional)</label><input id="name" maxlength="100" placeholder="Song, artist or page name">
+<input type="hidden" name="title" id="title"><input type="hidden" name="body" id="body">
+<button class="action">Continue to GitHub ↗</button>
+<p>Choose <strong>Create</strong> on GitHub, then come back and refresh. Keep the [Karaoke] prefix and the URL on the first line. Close the issue to remove it from this board.</p></form></details>
+<footer>Newest first · <a href="https://github.com/findamak/findamak.github.io/issues?q=is%3Aissue+is%3Aopen+author%3Afindamak+Karaoke">View posts on GitHub</a></footer>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const prefix = '[Karaoke] ';
+function web(value) {
+  try {
+    const url = new URL(value);
+    if (/^https?:$/.test(url.protocol) && !url.username && !url.password) return url;
+  } catch (_) {}
+  return null;
+}
+function entry(issue) {
+  if (issue.pull_request || issue.state !== 'open' || issue.user?.id !== 34997100 || !issue.title.startsWith(prefix)) return null;
+  const url = web((issue.body || '').split('\n')[0].trim());
+  return url && {url, name: issue.title.slice(prefix.length).trim() || url.hostname};
+}
+async function copy(text) {
+  el('fallback').style.display='none';
+  try { await navigator.clipboard.writeText(text); el('notice').textContent='Link copied.'; }
+  catch (_) { const input=el('fallback'); input.value=text; input.style.display='block'; input.select(); el('notice').textContent='Copy the selected address:'; input.scrollIntoView({block:'center'}); }
+}
+el('share').onclick = async () => {
+  const url = location.origin + location.pathname;
+  if (navigator.share) {
+    try { await navigator.share({title:'Karaoke links',url}); return; }
+    catch (err) { if (err.name==='AbortError') return; }
+  }
+  copy(url);
+};
+function render(items) {
+  el('list').replaceChildren();
+  el('count').textContent = '('+items.length+')';
+  el('status').hidden=items.length>0;
+  el('status').textContent=items.length ? '' : 'No links yet. The first song is yours, Allan.';
+  items.forEach(({url,name},i) => {
+    const row=document.createElement('article'), num=document.createElement('span'), a=document.createElement('a'), host=document.createElement('small'), btn=document.createElement('button');
+    num.className='num'; num.textContent=String(i+1).padStart(2,'0');
+    a.href=url.href; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent=name+' ↗';
+    host.textContent=url.hostname; a.append(host);
+    btn.textContent='Copy link'; btn.setAttribute('aria-label','Copy link: '+name);
+    btn.onclick=async () => { await copy(url.href); if(el('fallback').style.display==='none'){btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy link',1800);} };
+    row.append(num,a,btn); el('list').append(row);
+  });
+}
+async function load() {
+  el('refresh').disabled=true;
+  try {
+    const items=[];
+    for(let page=1;;page++) {
+      const res=await fetch('https://api.github.com/repos/findamak/findamak.github.io/issues?creator=findamak&state=open&sort=created&direction=desc&per_page=100&page='+page,{cache:'no-store'});
+      if(!res.ok) throw Error('GitHub unavailable');
+      const issues=await res.json();
+      items.push(...issues.map(entry).filter(Boolean));
+      if(issues.length<100) break;
+    }
+    render(items);
+  } catch (_) {
+    el('status').hidden=false; el('status').textContent='Could not refresh. Try again later or use “View posts on GitHub” below.';
+  } finally {el('refresh').disabled=false;}
+}
+el('refresh').onclick=load;
+el('url').oninput=()=>el('url').setCustomValidity('');
+el('post').onsubmit=e=>{
+  const url=web(el('url').value);
+  if(!url){e.preventDefault();el('url').setCustomValidity('Enter an HTTP or HTTPS address without login details.');el('url').reportValidity();return;}
+  el('title').value=prefix+(el('name').value.trim() || url.hostname);
+  el('body').value=url.href;
+};
+load();
+</script></body></html>
