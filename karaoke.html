@@ -59,7 +59,7 @@ function entry(issue) {
   if (issue.pull_request || issue.state !== 'open' || !issue.user || issue.user.id !== 34997100 || issue.title.indexOf(prefix) !== 0) return null;
   var url = web((issue.body || '').split('\n')[0]);
   if (!url) return null;
-  return {href:url.href, name:issue.title.slice(prefix.length).trim() || url.hostname};
+  return {href:url.href, created:issue.created_at, name:issue.title.slice(prefix.length).trim() || url.hostname};
 }
 function copy(text, button) {
   var input = el('fallback');
@@ -117,7 +117,15 @@ function addRow(item, index) {
   row.appendChild(a);
   el('list').appendChild(row);
 }
-function render(items) {
+var boardLinks = [
+  {created:'2026-12-26T12:50:42Z', name:'10,000 Reasons - Bethel Music, Jenn Johnson', href:'https://youtu.be/NuO77En1zMY?is=Z5TQ33kXm7sL_zyw'}
+];
+function render(posts) {
+  var items = boardLinks.concat(posts);
+  items.sort(function (a,b) {
+    var left = a.created || '', right = b.created || '';
+    return left === right ? 0 : (left > right ? -1 : 1);
+  });
   var i;
   el('list').innerHTML = '';
   el('count').textContent = '(' + items.length + ')';
@@ -170,6 +178,7 @@ el('post').onsubmit = function () {
   el('body').value = url.href;
   return true;
 };
+render([]);
 try {
   var saved = JSON.parse(localStorage.getItem('karaoke.v1'));
   if (saved && saved.length) render(saved);
