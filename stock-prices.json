@@ -10,15 +10,15 @@
     {
       "symbol": "LLY",
       "name": "Eli Lilly",
-      "price": 1339.37,
+      "price": 1339.25,
       "change": -0.82,
       "type": "stock"
     },
     {
       "symbol": "BTCI",
       "name": "Neos Bitcoin High Income ETF",
-      "price": 18.685,
-      "change": 0.73,
+      "price": 18.72,
+      "change": 0.92,
       "type": "stock"
     },
     {
@@ -115,21 +115,21 @@
     {
       "symbol": "SILVER",
       "name": "Silver/oz",
-      "price": 40.575,
+      "price": 40.57,
       "change": 0,
       "type": "commodity"
     },
     {
       "symbol": "BZ",
       "name": "Brent Crude",
-      "price": 84.39,
+      "price": 85.1,
       "change": 0,
       "type": "commodity"
     },
     {
       "symbol": "CL",
       "name": "WTI Crude",
-      "price": 76.35,
+      "price": 77.07,
       "change": 0,
       "type": "commodity"
     },
@@ -141,5 +141,5 @@
       "type": "forex"
     }
   ],
-  "lastUpdated": "2026-12-31T08:15:14.612054"
+  "lastUpdated": "2026-12-31T08:20:14.689926"
 }
